@@ -35,9 +35,9 @@ See the [example flow](../docs/slack-rate-workflow.md#example-root-changes-and-t
 
 ## Publication check — required before each call
 
-1. Load this skill if it is not already loaded. Identify whether the proposed call edits
-   the root or sends one of section 1's permitted thread messages. Completing discovery,
-   obtaining evidence, or reaching an audit verdict does not itself authorize a post.
+1. Identify whether the proposed call edits the root or sends one of section 1's
+   permitted thread messages. Completing discovery,
+   obtaining evidence, or reaching an audit verdict does not authorize a post.
 2. Check the actual draft, including every human-ask field, against FORBIDDEN and the
    matching format below. For an allowed blocker, state the product consequence and
    action needed; link the detailed work instead of publishing the analysis.

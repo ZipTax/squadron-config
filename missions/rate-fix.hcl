@@ -219,7 +219,7 @@ mission "rate_fix" {
   task "enter_fix" {
     objective = <<-EOT
       Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not itself authorize a post.
+      check to that message. Completing work does not authorize a post.
 
       1. Validate the start event.
       2. Restore the case and Slack root.
@@ -317,7 +317,7 @@ mission "rate_fix" {
   task "develop" {
     objective = <<-EOT
       Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not itself authorize a post.
+      check to that message. Completing work does not authorize a post.
 
       1. Restore the case and publish the stage status.
       2. Delegate to Devin.
@@ -452,7 +452,7 @@ mission "rate_fix" {
   task "author_tests" {
     objective = <<-EOT
       Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not itself authorize a post.
+      check to that message. Completing work does not authorize a post.
 
       1. Restore the case and publish the stage status.
       2. Delegate to Devin.
@@ -561,7 +561,7 @@ mission "rate_fix" {
   task "audit" {
     objective = <<-EOT
       Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not itself authorize a post.
+      check to that message. Completing work does not authorize a post.
 
       1. Restore the case and publish the stage status.
       2. Work with Devin.
@@ -702,7 +702,7 @@ mission "rate_fix" {
   task "bruno_tests" {
     objective = <<-EOT
       Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not itself authorize a post.
+      check to that message. Completing work does not authorize a post.
 
       1. Restore the case and publish the stage status.
       2. Delegate to Devin.
