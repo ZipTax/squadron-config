@@ -28,9 +28,29 @@ message types. If it is only a coordination report, **send nothing**. For exampl
 no thread post. If a real blocker needs human action, ask for that action and explain its
 consequence without attaching the internal report.
 
-Use these instructions to choose what belongs in Slack, compose the update, and maintain
-the saved root message.
+Use these instructions before every rate-case `gateway.post`, `gateway.edit`, or
+`builtins.human.ask`, including follow-up calls after analysis or a session reply.
+Loading the skill for an earlier root edit does not replace checking the next message.
 See the [example flow](../docs/slack-rate-workflow.md#example-root-changes-and-thread-replies) for root edits versus thread posts.
+
+## Publication check — required before each call
+
+1. Identify whether the proposed call edits the root or sends one of section 1's
+   permitted thread messages. Completing discovery,
+   obtaining evidence, or reaching an audit verdict does not authorize a post.
+2. Check the actual draft, including every human-ask field, against FORBIDDEN and the
+   matching format below. For an allowed blocker, state the product consequence and
+   action needed; link the detailed work instead of publishing the analysis.
+3. Send only the permitted message. If no allowed purpose applies, send nothing and
+   continue the assigned work. A request to "report findings" or "post the verdict"
+   does not exempt the message from this check.
+
+Examples:
+
+- Discovery produces session ownership and a recommended entry: no thread post.
+- Audit gathers independent evidence: no "evidence pull complete" announcement.
+- Audit produces a technical assessment: no audit-report post. Continue corrections;
+  use `blocked_run` if a screened dependency actually requires a human decision.
 
 ## 1. Decide what to publish
 

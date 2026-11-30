@@ -106,6 +106,9 @@ mission "rate_triage" {
 
   task "discover_sessions" {
     objective = <<-EOT
+      Before any Slack post, edit, or human ask, load case_slack and apply its publication
+      check to that message. Completing work does not authorize a post.
+
       1. Validate the start event.
       2. Restore the case and Slack root.
       3. Inspect existing work.
@@ -284,6 +287,9 @@ mission "rate_triage" {
 
   task "start_investigation" {
     objective = <<-EOT
+      Before any Slack post, edit, or human ask, load case_slack and apply its publication
+      check to that message. Completing work does not authorize a post.
+
       1. Restore the case and publish the stage status.
       2. Delegate to Devin.
       3. Assess and finish.
@@ -329,6 +335,9 @@ mission "rate_triage" {
 
   task "confirm_wai" {
     objective = <<-EOT
+      Before any Slack post, edit, or human ask, load case_slack and apply its publication
+      check to that message. Completing work does not authorize a post.
+
       1. Restore the case and publish the stage status.
       2. Delegate to Devin.
       3. Assess and finish.
@@ -381,6 +390,9 @@ mission "rate_triage" {
 
   task "continue_investigation" {
     objective = <<-EOT
+      Before any Slack post, edit, or human ask, load case_slack and apply its publication
+      check to that message. Completing work does not authorize a post.
+
       1. Restore the case and publish the stage status.
       2. Work with Devin.
       3. Assess and finish.
@@ -425,6 +437,9 @@ mission "rate_triage" {
 
   task "forward_investigation" {
     objective = <<-EOT
+      Before any Slack post, edit, or human ask, load case_slack and apply its publication
+      check to that message. Completing work does not authorize a post.
+
       1. Restore the case and publish the stage status.
       2. Work with Devin.
       3. Assess and finish.
@@ -484,6 +499,9 @@ mission "rate_triage" {
 
   task "assess_investigation" {
     objective = <<-EOT
+      Before any Slack post, edit, or human ask, load case_slack and apply its publication
+      check to that message. Completing work does not authorize a post.
+
       1. Restore the case and publish the stage status.
       2. Obtain and assess evidence.
       3. Finish or pause.

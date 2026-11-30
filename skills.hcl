@@ -118,6 +118,6 @@ skill "rate_case" {
 }
 
 skill "case_slack" {
-  description  = "Load to decide which rate-case updates belong in Slack, write root edits and permitted replies, and preserve the saved root message."
+  description  = "Required before every rate-case gateway post/edit or human ask. Check whether publication is allowed, then compose the permitted message and preserve the saved root."
   instructions = load("./skills/case_slack.md")
 }
