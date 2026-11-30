@@ -11,11 +11,12 @@ declared — an adjacent stage's verdict is not a synonym, and a router given on
 The router reads that field; prose is not routable. Verdicts split three ways:
 
 - **terminal-good** — the stage's goal is met; downstream stages may proceed.
-- **terminal-bad** — the goal cannot be met and a human decision is required; stop and
-  escalate with what turns on it.
-- **routed-back** — a specific, named deficiency in a specific lane; loop.
+- **human-dependent** — a human decision is required; apply `blocked_run`, keep the task
+  open while waiting, and reassess after the answer. End unresolved only under its exit conditions.
+- **correction-needed** — a specific, named deficiency in a specific lane; obtain the
+  correction and reassess within the current task unless the mission declares a return route.
 
-A routed-back verdict must name the lane, the deficiency, and the evidence that establishes
+A correction-needed verdict must name the lane, the deficiency, and the evidence that establishes
 it (see `session_lane`, `delegated_session`). "Needs more work" is not a verdict.
 
 ## Assess progress

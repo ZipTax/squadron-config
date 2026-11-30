@@ -334,7 +334,9 @@ mission "rate_finalize" {
       Posting to Slack or saving a checkpoint does not satisfy that wait.
       End unresolved only under blocked_run's unresolved-ask exit conditions,
       saving next entry verify_wai and confirming any required bridge registration;
-      do not manufacture confirmation or refutation to complete the output.
+      do not manufacture confirmation or refutation to complete the output. Missing evidence
+      calls for further executable work through rate_case, followed by reassessment; an
+      inconclusive verification alone does not authorize ending the task.
     EOT
     agents = [agents.taxcloud_legacy_sql_reviewer]
 
@@ -526,6 +528,8 @@ mission "rate_finalize" {
       not make them unavailable. Skills such as case_slack and delegated_session guide
       that agent's tool use. If the task agent reports a missing capability,
       obtain its tool error or unavailable-tool details before treating the work as interrupted.
+      Follow rate_case for executable follow-ups: ask_agent can clarify prior results but
+      cannot send corrections, publish an update, or open the operator wait.
 
       REQUIRED pause update: whenever this task invokes builtins.human.ask, OR reaches any
       pause point (e.g. staging verification failed, blocked on deployment, awaiting operator

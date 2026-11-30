@@ -3,6 +3,24 @@
 Use `rate_checkpoint` to read and write the shared case. Squadron accepts and records
 results; Devin supplies the underlying reports.
 
+## Coordinate work
+
+The task commander assigns executable work through `call_agent` to the task's configured
+Squadron agent. That agent uses its tools and skills to coordinate Devin sessions, publish
+permitted updates, and ask the operator. A tool absent from the commander's own tool list
+is not evidence that the assigned agent cannot use it; require the agent's attempted action
+and returned error or specific missing-tool details before recording a capability blocker.
+
+Use `call_agent` with a new task for further executable work, supplying the accepted findings,
+remaining actions, and existing Devin owner IDs. Use `response` only to answer an agent's
+ASK_COMMANDER question. `ask_agent` retrieves details from completed work without executing
+new tools, so it cannot deliver corrections, publish updates, or open a human wait.
+
+Keep the current task open through corrections and reassessment. When a human answer is
+required, apply `blocked_run` and continue after the answer. A saved checkpoint or a verdict
+with no downstream route does not establish completion; use the task's completion criteria
+and `blocked_run`'s unresolved-ask exit conditions.
+
 ## Enter work
 
 1. Read the current case before briefing a session, so it receives the latest accepted work.

@@ -134,7 +134,16 @@ descriptions define the accepted result and its source. For example:
 
 The task commander arranges session work through its Squadron agent. Devin's report and the
 commander's accepted task output are separate contracts: a correctly shaped report still
-needs assessment against the task's evidence requirements.
+needs assessment against the task's evidence requirements. Corrections, publication, and
+human waits require executable assignments through `call_agent`; `ask_agent` only retrieves
+answers from a completed agent's existing context. Supply the accepted evidence and existing
+Devin owner IDs with a new assignment so the agent can continue the same repository work.
+
+An incomplete investigation or correction verdict keeps the current task open for more work
+or a human wait. A missing onward route does not establish completion. Require an observed
+agent limitation before recording a tool blocker; tools missing from the commander's own
+list may still be available through its assigned agent. See [rate_case](../skills/rate_case.md)
+for delegation and [blocked_run](../skills/blocked_run.md) for unresolved exit conditions.
 
 Route conditions guide the commander's choice. Keep meaningful decisions with the route,
 such as an audit no-op proceeding to lessons. Cross-mission handoffs explicitly supply the

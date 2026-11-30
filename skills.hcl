@@ -51,7 +51,7 @@ skill "ab_audit" {
 }
 
 skill "verdict_loop" {
-  description  = "Load when a stage can send work back to an earlier lane. Covers emitting one routable scalar verdict, bounding the loop, requiring new evidence per iteration, never laundering a failure into a pass at the cap, and handling stage-vs-stage disagreement."
+  description  = "Load when a stage can send work back to an earlier lane. Covers preserving the supported verdict, obtaining corrections and reassessing, waiting for human decisions, and handling stage-vs-stage disagreement."
   instructions = load("./skills/verdict_loop.md")
 }
 
