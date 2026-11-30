@@ -618,9 +618,13 @@ mission "rate_fix" {
       read-only, post the product-level finding using writing-ticket-updates, and add a PR note;
       do not close or revert the PR. Stop further case work.
 
-      CASES_INADEQUATE or FIX_OR_TICKET_WRONG does not route onward. When a human decision
-      is required, delegate blocked_run to this task's agent: screen the question, use Jira
-      for an unresolved product question, and call builtins.human.ask without timeout_seconds.
+      On CASES_INADEQUATE or FIX_OR_TICKET_WRONG, keep this task open and have the reviewer
+      obtain corrections from the owning Devin session, then reassess the evidence. These
+      verdicts prevent downstream routing while corrections remain unresolved. Use rate_case
+      to assign further executable work; identifying the correction does not complete it.
+      When a human decision is required, apply blocked_run through the reviewer: screen the
+      question, use Jira for an unresolved product question, and call builtins.human.ask
+      without timeout_seconds.
       Keep this task open while the agent waits for the answer. Assess it and continue
       the audit/correction loop within this task; ask again if a necessary decision remains.
       End unresolved only under blocked_run's unresolved-ask exit conditions, saving next
@@ -685,9 +689,8 @@ mission "rate_fix" {
           Map existing_pr to fix_pr_url when develop did not run.
         EOT
       }
-      # CASES_INADEQUATE / FIX_OR_TICKET_WRONG normally loop in-session and never reach a
-      # route; on the rare terminal CASES_INADEQUATE the chain exits here with the uncoverable
-      # paths named, for a human to decide. Do NOT route it onward.
+      # Correction verdicts remain in the audit task. An unresolved exit requires
+      # blocked_run's exit conditions and saved continuation; neither verdict routes onward.
     }
 
   }

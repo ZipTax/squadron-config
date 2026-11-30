@@ -538,7 +538,10 @@ mission "rate_triage" {
       a separate investigation summary in Slack.
 
       Use the declared routes for a supported result. A proven unsupported disposition needs the
-      limitation writeback described in rate_investigation. EVIDENCE_INCOMPLETE does not proceed.
+      limitation writeback described in rate_investigation. On EVIDENCE_INCOMPLETE, keep this
+      task open and have the investigator obtain the missing evidence, then reassess. Use
+      rate_case to assign further executable work. This finding prevents downstream routing
+      while evidence remains incomplete; it does not by itself authorize ending the task.
       Use txc_production_evidence for production-tool gaps and blocked_run for the resulting
       operator dependency. Use sme_writeback for supported product findings or questions.
       For a blocking dependency, delegate blocked_run to this task's agent: screen the

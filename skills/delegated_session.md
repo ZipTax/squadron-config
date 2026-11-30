@@ -91,5 +91,7 @@ artifact to change. Include only the relevant lane boundary and existing branch.
 request supplies the unknown and context, leaving Devin to investigate rather than dictating
 a query or a conclusion.
 
-Finish when the reported work meets the assignment, or identify the specific remaining
-dependency. Use `blocked_run` when a human answer is needed instead of keeping the call open.
+Finish when the reported work meets the assignment. When a human answer is needed,
+identify the specific remaining dependency and apply `blocked_run`: keep the assigned task
+open while awaiting the answer, then reassess and continue. End unresolved only under
+that skill's unresolved-ask exit conditions.
