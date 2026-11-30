@@ -593,31 +593,45 @@ mission "rate_finalize" {
 
       # 3. Verify a reported staging deployment
 
-      1. The operator deploys the fix to staging manually; this does not change the Bruno
-         PR head. After confirmation, use case_slack to set ":test_tube: Verifying in staging".
-         Include the saved attempt link from before staging deployment and a staging deployment
-         cutoff: the reported staging deployment time, or the confirmation's receipt time.
-         This identifies attempts that exercised the deployed fix without another operator question.
-         Ask the existing Bruno session to follow the bruno-regression playbook's staging
-         verification steps: reuse an API Tests attempt on the current PR head that started
-         after that cutoff, or rerun all jobs of the latest pull_request API Tests
-         run at that head so results appear in the PR checks. Start at most one attempt;
-         wait for an in-progress attempt rather than starting another. Do not use
-         workflow_dispatch or push a commit to trigger verification.
-         Keep verification pending if the matching PR run is unavailable or the attempt
-         cannot start or finish.
-      2. Compare results with the saved attempt from before staging deployment.
+      Keep this task active from deployment confirmation through CI assessment and the next
+      review ask. Starting a run, receiving a session reply, or obtaining a passing result
+      completes only part of this work; none is a task completion condition.
+
+      1. Update the Slack root through case_slack to ":test_tube: Verifying in staging".
+         Verification starting is routine progress, so it needs no thread announcement.
+      2. Send the verification request to the existing Bruno session. Include the saved
+         attempt link from before staging deployment and a cutoff: the reported staging
+         deployment time, or the confirmation's receipt time. These are execution details
+         for Devin, not Slack message content. The operator deploys the fix manually;
+         staging deployment does not change the Bruno PR head.
+         Follow the bruno-regression playbook: reuse an API Tests attempt on the current
+         PR head that started after that cutoff, or rerun all jobs of the latest pull_request
+         API Tests run at that head so results appear in the PR checks. Start at most one
+         attempt. Do not use workflow_dispatch or push a commit to trigger verification.
+      3. Collect the result before continuing. If the qualifying attempt is already complete,
+         read it; if queued or running, keep this task active and follow the existing Bruno
+         session until it returns the completed result and attempt-specific link. On resumption,
+         recover that attempt before requesting another run. A dispatch acknowledgement is
+         not a verification result, and waiting for CI is not an interrupted review.
+         If a matching run is unavailable or execution cannot finish, retain verification
+         as pending and use blocked_run for the actual dependency, then continue here.
+      4. Compare the completed result with the saved attempt from before staging deployment.
          Both should-change tests and guardrails should now pass. Investigate unchanged or
          new failures even when A/B was satisfactory: it assessed directional correctness
          and regressions, while Bruno checks the behavior actually deployed to staging.
-      3. Send discrepancies and CI evidence to the appropriate existing owners and re-audit
-         their corrections using step 2. If those corrections need another staging deployment,
-         await new operator confirmation through step 1 before rerunning Bruno; the earlier
+         Send discrepancies and CI evidence to the appropriate existing owners and re-audit
+         their corrections using section 2, Assess feedback and direct corrections. If those corrections need another staging deployment,
+         await new operator confirmation through section 1 before rerunning Bruno; the earlier
          deployment does not contain the corrected fix.
-      4. Save the staging confirmation, both attempt-specific CI links, tested revisions,
-         and assessed results.
-         Return to step 1: passing staging checks makes the work ready for the operator's
-         next decision, not automatically merged or finished.
+      5. Save the staging confirmation, both attempt-specific CI links, tested revisions,
+         and assessed results. Return to section 1 and call the next no-timeout human ask unless
+         section 4's closure conditions are met. Include the product-level verification result
+         and a labeled result link in that ask, for example: "Staging verification passed:
+         the affected orders now retain the expected city tax, and regression checks passed.
+         <attempt-url|Verification results>. What should I review or change next?"
+         Adapt the summary to observed results. Keep the root current and apply case_slack's
+         required review pause update; put the result summary in the ask, not another report.
+         Keep this task open on the ask so the operator can request corrections or end review.
 
       # 4. Finish or recover
 
@@ -637,7 +651,7 @@ mission "rate_finalize" {
     output {
       field "outcome" {
         type        = "string"
-        description = "merged | closed_by_operator | no_prs | interrupted. interrupted is for an actual interrupted wait or an evidenced failure preventing continuation, not an unanswered active ask or the commander's lack of direct tool access; retain active case state and review_followup as the next entry."
+        description = "merged | closed_by_operator | no_prs | interrupted. interrupted is for an actual interrupted wait or an evidenced failure preventing continuation, not a queued/running verification, a completed verification awaiting the next review ask, an unanswered active ask, or the commander's lack of direct tool access; retain active case state and review_followup as the next entry."
         required    = true
       }
       field "summary" {
