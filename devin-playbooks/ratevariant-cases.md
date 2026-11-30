@@ -63,9 +63,8 @@ procedure or fixture access changes, so the declarations still cover both arms.
 On Squadron's request, dispatch `ratevariant-run.yml` against the fix PR branch with its
 selected `states` and `tics` inputs, following
 [ratevariant-testing](https://github.com/FedTax/txc-sqlserver-database/blob/main/.claude/skills/ratevariant-testing/SKILL.md#choose-and-pass-the-case-scope).
-Case-only execution requires manual `execute_cases=true`,
-not the run label or a plan artifact. Procedure/alteration runs still need the current-head
-plan. Follow the run to completion and return the automatic result comment, tested SQL and
+Wait for the plan to succeed on the current PR head before dispatching. Follow the run
+to completion and return the automatic result comment, tested SQL and
 runner revisions, counts, and captures to Squadron for review. Investigate failures before
 retrying; do not present a subset pass as full-suite coverage. If dispatch is
 unavailable, report the tool or permission limitation so Squadron can arrange the run.
