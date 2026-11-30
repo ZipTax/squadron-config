@@ -543,7 +543,10 @@ mission "rate_triage" {
       rate_case to assign further executable work. This finding prevents downstream routing
       while evidence remains incomplete; it does not by itself authorize ending the task.
       Use txc_production_evidence for production-tool gaps and blocked_run for the resulting
-      operator dependency. Use sme_writeback for supported product findings or questions.
+      operator dependency. Before accepting unavailable production evidence whose closure names
+      data no available tool returns (an unread table or an omitted field), confirm Devin opened
+      the tool-extension PR or established that the table is not replicated; denied access to an existing tool is an access
+      dependency instead. Use sme_writeback for supported product findings or questions.
       For a blocking dependency, delegate blocked_run to this task's agent: screen the
       question, put unresolved product questions on Jira, then call builtins.human.ask
       without timeout_seconds. Keep this task open while the agent waits for the answer.
