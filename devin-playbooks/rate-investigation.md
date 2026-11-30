@@ -70,6 +70,16 @@ page through. When a governed tool omits a field its data holds, open a PR exten
 in its own repository (for example a SQL insights function in `FedTax/txc-databricks`); a
 tooling PR is not a fix and is outside this lane's no-branch rule.
 
+The same holds when no tool reads the object at all. Before an `unknowns` entry, an evidence
+request, or a `production_evidence` entry with `ticket_gap_outcome:
+insufficient_production_evidence` names a production table as the closure, check whether that
+table is replicated to Databricks (the `prod.sqlserver` list in `txc-databricks`
+`docs/table_schemas.md`, or another bundle reading it). If it is, open the tool-extension PR in
+this session and return it as the deployment dependency, not a query for someone to run. Only an
+object that is not replicated, such as SQL Agent's `msdb`, leaves an operator-run read. On
+DEV-10747 the investigation asked an operator for filing approval and transmission state although
+`filings` and `serdocuments2` were already replicated.
+
 An ask may leave this session only if it states three things: the decision it changes; each
 source tried, with the reformatted request and its result or why that source cannot hold the
 data; and why that cannot settle it. If you cannot list them, you have not tried. A

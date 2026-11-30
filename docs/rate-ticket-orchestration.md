@@ -223,5 +223,11 @@ for proof that behavior is correct.
 For a data gap, the owner first tries other tools or another way to obtain the answer.
 When necessary, extend `prod-sql-insights` and raise an operator dependency for access or
 deployment. See [production evidence coordination](../skills/txc_production_evidence.md).
+Before accepting a result whose `production_evidence` is `unavailable` with
+`insufficient_production_evidence`, or forwarding its closure to a person, confirm that the
+owner opened the tool-extension PR or established that the object is not replicated. A closure
+naming a replicated table is a tool change, not an operator query. On DEV-10747 the orchestrator
+and the investigation both passed operator SQL for the replicated filing tables to the ticket
+although `txc_production_evidence` already prescribed the tool-extension PR.
 Jira questions remain focused on product decisions. If evidence cannot support a conclusion,
 retain that limitation instead of inferring a verdict.
