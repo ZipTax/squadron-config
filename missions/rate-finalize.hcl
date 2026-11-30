@@ -197,12 +197,9 @@ mission "rate_finalize" {
 
   task "enter_finalize" {
     objective = <<-EOT
-      Slack communication is permitted only at the points below. No other posts, edits,
-      or human asks. Carry the applicable permission into every call_agent assignment;
-      if it needs no communication, say "No Slack communication."
-      Load case_slack for wording and delivery at the permitted point.
-
-      - Section 2: create or restore the root and set its status. No thread posts or human asks.
+      No Slack communication in this task: no posts, edits, or human asks.
+      Include "No Slack communication" in every call_agent assignment. Restore the saved
+      case and message references for the work that follows; do not publish the handoff checks.
 
       # 1. Validate the start event
 
@@ -212,11 +209,10 @@ mission "rate_finalize" {
       events, and durably claim this event before continuing interrupted work.
       If that check rejects the event, end this run without selecting a downstream route.
 
-      # 2. Restore the case and Slack root
+      # 2. Restore the case and saved Slack references
 
-      Use `squadron-rates` as the initial channel when creating the root.
-
-      Apply rate_case for ${inputs.issue}. Use case_slack with the recorded status for this handoff.
+      Apply rate_case for ${inputs.issue}. Read the saved Slack root and mission thread references
+      without creating or editing a message.
       Save accepted state before routing. Use legacy inputs only to recover missing fields.
 
       Choose the remaining close-out work for ${inputs.issue}, entering at ${inputs.entry_stage}
@@ -282,7 +278,7 @@ mission "rate_finalize" {
       if it needs no communication, say "No Slack communication."
       Load case_slack for wording and delivery at the permitted point.
 
-      - Section 1: root status. Section 4: accepted Cause, WAI-refuted correction, and a screened human dependency via blocked_run.
+      - Section 1: root status. Section 4: accepted Cause and a screened human dependency via blocked_run. No verdict posts.
 
       # 1. Restore the case and publish the stage status
 
@@ -313,12 +309,6 @@ mission "rate_finalize" {
 
       Use case_slack to update the root Cause with accepted findings. Keep the independent
       verification conclusion and evidence on Jira.
-      For WAI_REFUTED, also post a concise correction through case_slack with the Jira link
-      and the next action selected below. For example: "Verification found that the state
-      exemption incorrectly removes local tax. The case is returning to investigation.
-      <jira-url|Findings>." If the refire cap requires a decision, state that decision is
-      needed instead of promising another investigation. WAI_CONFIRMED needs no thread post.
-
       On WAI_CONFIRMED, ask Devin to explain the finding on Jira using writing-ticket-updates.
       On WAI_REFUTED, allow the declared triage route only when the stored wai_refire_count < 1.
       Preserve the prior reasoning and evidenced rebuttal as a challenge, not a predetermined
@@ -512,8 +502,8 @@ mission "rate_finalize" {
       if it needs no communication, say "No Slack communication."
       Load case_slack for wording and delivery at the permitted point.
 
-      - Section 1: review root status, concise pause notification, and review ask.
-      - Section 2: auditing root status. Section 3: verifying root status; results return to the section 1 ask.
+      - Sections 1–3: keep the root's Cause, Status, and PR links current as review work changes.
+      - Section 1: required review update and human ask, including the latest assessed results.
       - Sections 2–3: a screened human dependency via blocked_run, with the review pause notification.
       - Section 4: closed root status only after a closure condition is met.
 
@@ -541,7 +531,8 @@ mission "rate_finalize" {
          including lessons PRs. On resume, reconcile the saved pending action before
          resending work. Check step 4's completion criteria before assigning more work.
       2. If the case remains open, save next entry rate_finalize/review_followup and use
-         case_slack to set root status ":eyes: Awaiting review". End EVERY iteration with
+         case_slack to refresh the root's accepted Cause and PR links, with status
+         ":eyes: Awaiting review". End EVERY iteration with
          a delegated builtins.human.ask without timeout_seconds. Wait for the answer through
          the task agent so the operator can direct the next correction, confirm staging
          deployment, or finish review. Post the required pause update before each ask.
@@ -564,7 +555,8 @@ mission "rate_finalize" {
       1. Save feedback and collect current PR states and affected session results, including
          changes the operator requested directly from Devin. Ask for any unrecorded feedback.
       2. Direct investigation, fix, case, Bruno, and lesson changes to their recorded owners
-         through delegated_session, preserving each owner's file lane.
+         through delegated_session, preserving each owner's file lane. Update the root as
+         corrections change the active work, accepted Cause, or PR links; preserve its summary format.
       3. Use case_slack to publish root status ":microscope: Auditing". Use evidence_gate,
          ab_audit, and txc_rate_audit to assess changed work with fresh captures.
          Have the Bruno owner review automatic staging CI:

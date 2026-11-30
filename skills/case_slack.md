@@ -28,9 +28,10 @@ For a named human-dependency step, use `blocked_run`: update the root status, as
 follow its Jira path. The ask supplies the thread message; add a separate pause notification
 only where review_followup explicitly requires one, immediately before the ask.
 
-For the named WAI-refutation step, state the corrected understanding, consequence, and
-Jira findings link. WAI confirmation has no thread post. At the review ask, include only
-readiness or the latest assessed result and context needed for the operator's next decision.
+Thread messages are only for review follow-up or a question requiring an answer.
+Keep verification conclusions and supporting evidence on Jira; update the root only at
+its named step. During review, keep the root current and include the latest assessed
+result and next decision in the review ask. Do not turn intermediate results into reports.
 
 See the [example flow](../docs/slack-rate-workflow.md#example-root-changes-and-thread-replies).
 

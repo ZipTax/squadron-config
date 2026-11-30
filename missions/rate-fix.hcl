@@ -218,12 +218,9 @@ mission "rate_fix" {
 
   task "enter_fix" {
     objective = <<-EOT
-      Slack communication is permitted only at the points below. No other posts, edits,
-      or human asks. Carry the applicable permission into every call_agent assignment;
-      if it needs no communication, say "No Slack communication."
-      Load case_slack for wording and delivery at the permitted point.
-
-      - Section 2: create or restore the root and set its status. No thread posts or human asks.
+      No Slack communication in this task: no posts, edits, or human asks.
+      Include "No Slack communication" in every call_agent assignment. Restore the saved
+      case and message references for the work that follows; do not publish the handoff checks.
 
       # 1. Validate the start event
 
@@ -233,11 +230,10 @@ mission "rate_fix" {
       events, and durably claim this event before continuing interrupted work.
       If that check rejects the event, end this run without selecting a downstream route.
 
-      # 2. Restore the case and Slack root
+      # 2. Restore the case and saved Slack references
 
-      Use `squadron-rates` as the initial channel when creating the root.
-
-      Apply rate_case for ${inputs.issue}. Use case_slack with the recorded status for this handoff.
+      Apply rate_case for ${inputs.issue}. Read the saved Slack root and mission thread references
+      without creating or editing a message.
       Save accepted state before routing. Use legacy inputs only to recover missing fields.
 
       Confirm the state needed to enter ${inputs.entry_stage} for ${inputs.issue}.

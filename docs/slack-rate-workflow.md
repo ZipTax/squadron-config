@@ -1,8 +1,7 @@
 # Run rate cases from Slack
 
 1. Run `/squadron`, select `rate_triage`, and enter the Jira ticket key.
-2. Follow the case message for the cause, current status, and PRs. Questions, blockers, the final review
-   prompt, and corrections to a prior working-as-intended conclusion appear in its thread.
+2. Follow the case message for the cause, current status, and PRs. Questions and review follow-up appear in its thread.
 3. Answer operator questions with the question's Answer control. Answer product questions
    on Jira, then tell Squadron that the answers are ready.
 4. At review, send feedback or request another audit through the review prompt. Squadron
@@ -13,8 +12,7 @@
    an explicit request.
 
 Investigation results are posted in product language on the ticket. The Slack message is
-updated for progress. Thread posts are limited to questions, blockers, the final ready-for-review prompt with
-staging-deployment follow-up, and refutations of a prior working-as-intended conclusion.
+updated for progress. Thread posts are limited to questions and review follow-up, including staging-deployment verification.
 Bruno tests the fix in the staging environment only. CI runs the tests automatically:
 should-change tests fail before deployment and pass afterward; guardrails pass throughout.
 
@@ -35,7 +33,7 @@ show Slack link syntax so labels become clickable rather than plain PR numbers.
 | Investigation starts | Status: :mag: Investigating | None |
 | Investigation accepted | Cause: The state exemption is also clearing local tax for TIC 40030, causing eligible purchases to be undertaxed. | None |
 | WAI confirmed | Cause explains the expected behavior | None; findings stay on Jira |
-| WAI refuted | Cause reflects the corrected finding | Brief correction, next action, and Jira findings link |
+| WAI refuted | Cause reflects the corrected finding | None; findings stay on Jira unless a question needs an answer |
 | Fixing starts | Status: :hammer: Fixing | None |
 | Fix PR ready | Add `<fix-pr-url\|txc-sqlserver-database fix>` to PRs | None |
 | Case authoring starts | Status: :test_tube: Testing | None |
