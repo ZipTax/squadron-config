@@ -72,8 +72,8 @@ tooling PR is not a fix and is outside this lane's no-branch rule.
 
 The same holds when no tool reads the object at all. Before an `unknowns` entry, an evidence
 request, or a `production_evidence` entry with `ticket_gap_outcome:
-insufficient_production_evidence` names a production table no available tool reads as the
-closure, check whether that table is replicated to Databricks (the `prod.sqlserver` list in `txc-databricks`
+insufficient_production_evidence` names production data no available tool returns as the
+closure, check whether its table is replicated to Databricks (the `prod.sqlserver` list in `txc-databricks`
 `docs/table_schemas.md`, or another bundle reading it). If it is, open the tool-extension PR in
 this session and return it as the deployment dependency, not a query for someone to run. Only an
 object that is not replicated, such as SQL Agent's `msdb`, leaves an operator-run read. On

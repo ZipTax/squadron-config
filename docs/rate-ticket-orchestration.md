@@ -224,7 +224,7 @@ For a data gap, the owner first tries other tools or another way to obtain the a
 When necessary, extend `prod-sql-insights` and raise an operator dependency for access or
 deployment. See [production evidence coordination](../skills/txc_production_evidence.md).
 Before accepting a result whose `production_evidence` is `unavailable` with
-`insufficient_production_evidence` because no available tool reads the needed table, or
+`insufficient_production_evidence` because no available tool returns the needed data (an unread table or an omitted field), or
 forwarding its closure to a person, confirm that the owner opened the tool-extension PR or
 established that the table is not replicated. A closure naming a replicated table is a tool
 change, not an operator query; denied access to an existing tool remains an access dependency. On DEV-10747 the orchestrator
