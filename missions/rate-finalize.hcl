@@ -197,8 +197,8 @@ mission "rate_finalize" {
 
   task "enter_finalize" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, require the task agent to load case_slack
-      and apply its publication check to that message. A task result is not permission to post.
+      Before any Slack post, edit, or human ask, load case_slack and apply its publication
+      check to that message. Completing work does not itself authorize a post.
 
       1. Validate the start event.
       2. Restore the case and Slack root.
@@ -278,8 +278,8 @@ mission "rate_finalize" {
 
   task "verify_wai" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, require the task agent to load case_slack
-      and apply its publication check to that message. A task result is not permission to post.
+      Before any Slack post, edit, or human ask, load case_slack and apply its publication
+      check to that message. Completing work does not itself authorize a post.
 
       1. Restore the case and publish the stage status.
       2. Delegate to Devin.
@@ -393,8 +393,8 @@ mission "rate_finalize" {
 
   task "record_learnings" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, require the task agent to load case_slack
-      and apply its publication check to that message. A task result is not permission to post.
+      Before any Slack post, edit, or human ask, load case_slack and apply its publication
+      check to that message. Completing work does not itself authorize a post.
 
       1. Restore the case and publish the stage status.
       2. Read the accepted findings.
@@ -508,8 +508,8 @@ mission "rate_finalize" {
 
   task "review_followup" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, require the task agent to load case_slack
-      and apply its publication check to that message. A task result is not permission to post.
+      Before any Slack post, edit, or human ask, load case_slack and apply its publication
+      check to that message. Completing work does not itself authorize a post.
 
       1. Collect current work and wait.
       2. Assess feedback and direct corrections.
