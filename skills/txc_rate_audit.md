@@ -3,6 +3,10 @@
 ## Your responsibility
 
 You own evidence acceptance and correction routing. Use `ab_audit` for acceptance criteria.
+The report requested below supports that assessment; obtaining it or reaching a verdict
+is not permission to publish it in Slack. Before any Slack post, edit, or human ask, load
+`case_slack` and apply its publication check. Continue corrections or raise the specific
+human dependency through `blocked_run`; a technical audit report is not the blocker message.
 
 ## Work with Devin
 

@@ -197,6 +197,9 @@ mission "rate_finalize" {
 
   task "enter_finalize" {
     objective = <<-EOT
+      Before any Slack post, edit, or human ask, require the task agent to load case_slack
+      and apply its publication check to that message. A task result is not permission to post.
+
       1. Validate the start event.
       2. Restore the case and Slack root.
       3. Inspect the handoff.
@@ -275,6 +278,9 @@ mission "rate_finalize" {
 
   task "verify_wai" {
     objective = <<-EOT
+      Before any Slack post, edit, or human ask, require the task agent to load case_slack
+      and apply its publication check to that message. A task result is not permission to post.
+
       1. Restore the case and publish the stage status.
       2. Delegate to Devin.
       3. Assess the result.
@@ -387,6 +393,9 @@ mission "rate_finalize" {
 
   task "record_learnings" {
     objective = <<-EOT
+      Before any Slack post, edit, or human ask, require the task agent to load case_slack
+      and apply its publication check to that message. A task result is not permission to post.
+
       1. Restore the case and publish the stage status.
       2. Read the accepted findings.
       3. Gather and record worthwhile lessons.
@@ -499,6 +508,9 @@ mission "rate_finalize" {
 
   task "review_followup" {
     objective = <<-EOT
+      Before any Slack post, edit, or human ask, require the task agent to load case_slack
+      and apply its publication check to that message. A task result is not permission to post.
+
       1. Collect current work and wait.
       2. Assess feedback and direct corrections.
       3. Verify a reported staging deployment.
