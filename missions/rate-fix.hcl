@@ -218,13 +218,12 @@ mission "rate_fix" {
 
   task "enter_fix" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
+      Slack communication is permitted only at the points below. No other posts, edits,
+      or human asks. Carry the applicable permission into every call_agent assignment;
+      if it needs no communication, say "No Slack communication."
+      Load case_slack for wording and delivery at the permitted point.
 
-      1. Validate the start event.
-      2. Restore the case and Slack root.
-      3. Inspect the handoff.
-      4. Select the entry.
+      - Section 2: create or restore the root and set its status. No thread posts or human asks.
 
       # 1. Validate the start event
 
@@ -316,13 +315,12 @@ mission "rate_fix" {
 
   task "develop" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
+      Slack communication is permitted only at the points below. No other posts, edits,
+      or human asks. Carry the applicable permission into every call_agent assignment;
+      if it needs no communication, say "No Slack communication."
+      Load case_slack for wording and delivery at the permitted point.
 
-      1. Restore the case and publish the stage status.
-      2. Delegate to Devin.
-      3. Assess the result.
-      4. Finish or pause.
+      - Section 1: root status. Section 4: PR links, accepted Cause, and a screened human dependency via blocked_run.
 
       # 1. Restore the case and publish the stage status
 
@@ -451,13 +449,12 @@ mission "rate_fix" {
 
   task "author_tests" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
+      Slack communication is permitted only at the points below. No other posts, edits,
+      or human asks. Carry the applicable permission into every call_agent assignment;
+      if it needs no communication, say "No Slack communication."
+      Load case_slack for wording and delivery at the permitted point.
 
-      1. Restore the case and publish the stage status.
-      2. Delegate to Devin.
-      3. Assess the result.
-      4. Finish or pause.
+      - Section 1: root status. Section 4: PR links and a screened human dependency via blocked_run.
 
       # 1. Restore the case and publish the stage status
 
@@ -560,13 +557,12 @@ mission "rate_fix" {
 
   task "audit" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
+      Slack communication is permitted only at the points below. No other posts, edits,
+      or human asks. Carry the applicable permission into every call_agent assignment;
+      if it needs no communication, say "No Slack communication."
+      Load case_slack for wording and delivery at the permitted point.
 
-      1. Restore the case and publish the stage status.
-      2. Work with Devin.
-      3. Assess the evidence.
-      4. Finish or pause.
+      - Section 1: root status. Section 4: a screened human dependency via blocked_run. No audit-report posts.
 
       # 1. Restore the case and publish the stage status
 
@@ -610,8 +606,6 @@ mission "rate_fix" {
       or a dead changed branch, not just failure to reproduce.
 
       # 4. Finish or pause
-
-      Use case_slack for root status updates and any blocker requiring attention.
 
       Use verdict_loop: continue while making progress; ask the operator when progress
       stalls or more information is needed. Preserve the supported verdict. On FIX_IS_NO_OP, ask Devin to verify
@@ -704,13 +698,12 @@ mission "rate_fix" {
 
   task "bruno_tests" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
+      Slack communication is permitted only at the points below. No other posts, edits,
+      or human asks. Carry the applicable permission into every call_agent assignment;
+      if it needs no communication, say "No Slack communication."
+      Load case_slack for wording and delivery at the permitted point.
 
-      1. Restore the case and publish the stage status.
-      2. Delegate to Devin.
-      3. Assess the result.
-      4. Finish or pause.
+      - Section 1: root status. Section 4: PR links and a screened human dependency via blocked_run.
 
       # 1. Restore the case and publish the stage status
 

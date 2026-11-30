@@ -118,6 +118,6 @@ skill "rate_case" {
 }
 
 skill "case_slack" {
-  description  = "Required before every rate-case gateway post/edit or human ask. Check whether publication is allowed, then compose the permitted message and preserve the saved root."
+  description  = "Load to format and deliver a rate-case message explicitly permitted by the current mission step and assignment. Grants no additional posting permission."
   instructions = load("./skills/case_slack.md")
 }

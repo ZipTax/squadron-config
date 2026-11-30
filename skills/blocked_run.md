@@ -4,9 +4,9 @@ Apply `question_screen` first. Production-tool and access gaps follow `txc_produ
 before the operator ask. Use `rate_case` to save the question, context, and next
 entry in `human_wait`, then `case_slack` with status `:question: Blocked on question`.
 
-Every `review_followup` pause or human ask counts as a blocker for Slack: post
-`case_slack`'s required pause-status thread update immediately before the ask, summarizing the
-pause reason and the operator action awaited without repeating the ask body.
+Apply this procedure at the mission's named human-dependency point. It does not authorize
+communication during discovery or other steps. Include the short pre-ask notification only
+where review_followup explicitly requires it.
 
 ## Keep the task waiting for the answer
 
@@ -68,4 +68,5 @@ retry only the incomplete operation so a lost response does not duplicate the qu
 
 Record `insufficient_production_evidence` when the available data supports no conclusion.
 Use the operator path for tool deployment or access. If work ends, have Devin explain
-the product-level uncertainty through `sme_writeback`, then report the outcome in Slack.
+the product-level uncertainty through `sme_writeback`. Use only the mission's named
+communication point for any Slack message.

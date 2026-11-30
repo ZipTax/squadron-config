@@ -106,14 +106,12 @@ mission "rate_triage" {
 
   task "discover_sessions" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
+      Slack communication is permitted only at the points below. No other posts, edits,
+      or human asks. Carry the applicable permission into every call_agent assignment;
+      if it needs no communication, say "No Slack communication."
+      Load case_slack for wording and delivery at the permitted point.
 
-      1. Validate the start event.
-      2. Restore the case and Slack root.
-      3. Inspect existing work.
-      4. Assess ownership.
-      5. Finish discovery.
+      - Section 2: create or restore the root and set its status. No thread posts or human asks.
 
       # 1. Validate the start event
 
@@ -287,12 +285,12 @@ mission "rate_triage" {
 
   task "start_investigation" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
+      Slack communication is permitted only at the points below. No other posts, edits,
+      or human asks. Carry the applicable permission into every call_agent assignment;
+      if it needs no communication, say "No Slack communication."
+      Load case_slack for wording and delivery at the permitted point.
 
-      1. Restore the case and publish the stage status.
-      2. Delegate to Devin.
-      3. Assess and finish.
+      - Section 1: root status only. No thread posts or human asks; assessment handles dependencies.
 
       # 1. Restore the case and publish the stage status
 
@@ -335,12 +333,12 @@ mission "rate_triage" {
 
   task "confirm_wai" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
+      Slack communication is permitted only at the points below. No other posts, edits,
+      or human asks. Carry the applicable permission into every call_agent assignment;
+      if it needs no communication, say "No Slack communication."
+      Load case_slack for wording and delivery at the permitted point.
 
-      1. Restore the case and publish the stage status.
-      2. Delegate to Devin.
-      3. Assess and finish.
+      - Section 1: root status only. No thread posts or human asks; assessment handles dependencies.
 
       # 1. Restore the case and publish the stage status
 
@@ -390,12 +388,12 @@ mission "rate_triage" {
 
   task "continue_investigation" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
+      Slack communication is permitted only at the points below. No other posts, edits,
+      or human asks. Carry the applicable permission into every call_agent assignment;
+      if it needs no communication, say "No Slack communication."
+      Load case_slack for wording and delivery at the permitted point.
 
-      1. Restore the case and publish the stage status.
-      2. Work with Devin.
-      3. Assess and finish.
+      - Section 1: root status only. No thread posts or human asks; assessment handles dependencies.
 
       # 1. Restore the case and publish the stage status
 
@@ -437,12 +435,12 @@ mission "rate_triage" {
 
   task "forward_investigation" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
+      Slack communication is permitted only at the points below. No other posts, edits,
+      or human asks. Carry the applicable permission into every call_agent assignment;
+      if it needs no communication, say "No Slack communication."
+      Load case_slack for wording and delivery at the permitted point.
 
-      1. Restore the case and publish the stage status.
-      2. Work with Devin.
-      3. Assess and finish.
+      - Section 1: root status only. No thread posts or human asks; assessment handles dependencies.
 
       # 1. Restore the case and publish the stage status
 
@@ -499,12 +497,12 @@ mission "rate_triage" {
 
   task "assess_investigation" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
+      Slack communication is permitted only at the points below. No other posts, edits,
+      or human asks. Carry the applicable permission into every call_agent assignment;
+      if it needs no communication, say "No Slack communication."
+      Load case_slack for wording and delivery at the permitted point.
 
-      1. Restore the case and publish the stage status.
-      2. Obtain and assess evidence.
-      3. Finish or pause.
+      - Section 1: root status. Section 3: accepted Cause and a screened human dependency via blocked_run.
 
       # 1. Restore the case and publish the stage status
 

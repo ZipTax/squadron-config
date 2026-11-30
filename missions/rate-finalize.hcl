@@ -197,13 +197,12 @@ mission "rate_finalize" {
 
   task "enter_finalize" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
+      Slack communication is permitted only at the points below. No other posts, edits,
+      or human asks. Carry the applicable permission into every call_agent assignment;
+      if it needs no communication, say "No Slack communication."
+      Load case_slack for wording and delivery at the permitted point.
 
-      1. Validate the start event.
-      2. Restore the case and Slack root.
-      3. Inspect the handoff.
-      4. Select the entry.
+      - Section 2: create or restore the root and set its status. No thread posts or human asks.
 
       # 1. Validate the start event
 
@@ -278,13 +277,12 @@ mission "rate_finalize" {
 
   task "verify_wai" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
+      Slack communication is permitted only at the points below. No other posts, edits,
+      or human asks. Carry the applicable permission into every call_agent assignment;
+      if it needs no communication, say "No Slack communication."
+      Load case_slack for wording and delivery at the permitted point.
 
-      1. Restore the case and publish the stage status.
-      2. Delegate to Devin.
-      3. Assess the result.
-      4. Finish or pause.
+      - Section 1: root status. Section 4: accepted Cause, WAI-refuted correction, and a screened human dependency via blocked_run.
 
       # 1. Restore the case and publish the stage status
 
@@ -395,13 +393,12 @@ mission "rate_finalize" {
 
   task "record_learnings" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
+      Slack communication is permitted only at the points below. No other posts, edits,
+      or human asks. Carry the applicable permission into every call_agent assignment;
+      if it needs no communication, say "No Slack communication."
+      Load case_slack for wording and delivery at the permitted point.
 
-      1. Restore the case and publish the stage status.
-      2. Read the accepted findings.
-      3. Gather and record worthwhile lessons.
-      4. Finish.
+      - Section 1: root status. Section 4: lessons PR links and a screened human dependency via blocked_run.
 
       # 1. Restore the case and publish the stage status
 
@@ -510,13 +507,15 @@ mission "rate_finalize" {
 
   task "review_followup" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
+      Slack communication is permitted only at the points below. No other posts, edits,
+      or human asks. Carry the applicable permission into every call_agent assignment;
+      if it needs no communication, say "No Slack communication."
+      Load case_slack for wording and delivery at the permitted point.
 
-      1. Collect current work and wait.
-      2. Assess feedback and direct corrections.
-      3. Verify a reported staging deployment.
-      4. Finish or recover.
+      - Section 1: review root status, concise pause notification, and review ask.
+      - Section 2: auditing root status. Section 3: verifying root status; results return to the section 1 ask.
+      - Sections 2–3: a screened human dependency via blocked_run, with the review pause notification.
+      - Section 4: closed root status only after a closure condition is met.
 
       Keep ${inputs.issue} available for feedback until its PRs merge or the operator ends
       review. Feedback may require corrections, another audit, or verification after manual
@@ -531,15 +530,10 @@ mission "rate_finalize" {
       Follow rate_case for executable follow-ups: ask_agent can clarify prior results but
       cannot send corrections, publish an update, or open the operator wait.
 
-      REQUIRED pause update: whenever this task invokes builtins.human.ask, OR reaches any
-      pause point (e.g. staging verification failed, blocked on deployment, awaiting operator
-      direction), also post a Slack thread update in the case thread through case_slack /
-      builtins.gateway.post. Post it immediately BEFORE the ask, because a no-timeout ask
-      blocks until answered. The human.ask remains the authoritative place
-      for the choices; the thread post ensures the thread is not silent while waiting. Keep
-      it a short status plus what is awaited, and never the ask body verbatim, e.g.
-      ":warning: Staging verification paused - observed X, expected Y; awaiting proc deploy".
-      case_slack's forbidden coordination reports still apply to this post.
+      REQUIRED pause update: immediately before each review or dependency ask, use
+      builtins.gateway.post for a concise pause reason and action awaited, then open the ask.
+      Example: "Staging verification is blocked by an incorrect rate; please confirm the
+      corrected fix is deployed." Use case_slack; keep choices and results in the ask.
 
       # 1. Collect current work and wait
 
@@ -589,7 +583,6 @@ mission "rate_finalize" {
          and evidence. Return to step 1 after the requested work is assessed.
 
       Use blocked_run for an operator or product dependency, then resume this review task.
-      Every review_followup pause counts as a blocker and needs the required pause update.
 
       # 3. Verify a reported staging deployment
 
