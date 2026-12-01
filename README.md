@@ -34,7 +34,7 @@ When writing a task objective:
 
 Communication skills include the shared [Slack reference](skills/references/case_slack.md)
 alongside their workflow-specific guidance. The reference is not a standalone skill;
-each workflow supplies its communication scope and tools. Reusable procedures such as
+agents retain their tools, while each mission specifies when communication is allowed. Reusable procedures such as
 `blocked_run` use the mission-supplied skills for communication and case storage.
 
 For the rate workflow, see [phase ownership and routing](docs/rate-ticket-orchestration.md).
