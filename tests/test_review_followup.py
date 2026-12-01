@@ -36,9 +36,11 @@ class ReviewFollowupContract(unittest.TestCase):
         self.assertIn('REQUIRED pause update', objective)
         self.assertIn('builtins.gateway.post', objective)
         case_slack = (ROOT / 'skills/case_slack.md').read_text()
-        self.assertIn('immediately before each review or dependency ask', objective)
+        self.assertIn('each review or dependency ask: the ask blocks until answered', objective)
+        self.assertIn('every review-followup iteration', objective)
+        self.assertIn('squadron-rates at this communication point', objective)
         self.assertIn('This skill grants no additional posting permission', case_slack)
-        self.assertIn('No session inventories, ownership checks, handoff reports', case_slack)
+        self.assertIn('Do not publish internal coordination reports', case_slack)
         self.assertIn('review_followup', (ROOT / 'skills/blocked_run.md').read_text())
 
     def test_bruno_examples_validate_and_production_is_rejected(self):

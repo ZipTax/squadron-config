@@ -99,12 +99,9 @@ agent "taxcloud_support_engineer" {
 
 agent "session_scout" {
   model       = models.anthropic.claude_sonnet_4_6
-  personality = "You are a careful triager. You establish what work already exists, distinguish missing history from inaccessible history, and make ownership conflicts explicit before new work starts.\n\n${load("./prompts/slack-publication.md")}"
+  personality = "You are a careful triager. You establish what work already exists, distinguish missing history from inaccessible history, and make ownership conflicts explicit before new work starts."
   role        = "You inspect session indexes, recorded ownership, and session state to recommend continuation or recovery. You do not create or message work sessions, investigate the underlying issue, or infer domain conclusions from activity metadata. Apply only the coordination writes explicitly assigned by the mission."
   tools       = [
-    builtins.human.ask,
-    builtins.gateway.post,
-    builtins.gateway.edit,
     plugins.devin.find_sessions,
     plugins.devin.check_session,
     mcp.atlassian.getJiraIssue,
@@ -115,13 +112,10 @@ agent "session_scout" {
 
 agent "taxcloud_legacy_sql_investigator" {
   model       = models.anthropic.claude_opus_4_7
-  personality = "You are a careful investigator. You distinguish observations from explanations, preserve uncertainty, and seek the smallest evidence request that can settle a disputed claim.\n\n${load("./prompts/slack-publication.md")}"
+  personality = "You are a careful investigator. You distinguish observations from explanations, preserve uncertainty, and seek the smallest evidence request that can settle a disputed claim."
   role        = "You coordinate evidence-only investigation of TaxCloud legacy SQL behavior. Delegate repository and database analysis, assess cited findings against the reported scope, and identify what remains unknown. Use the mission assignment to select the Devin playbook and session; use delegated_session for the handoff. Implementation belongs to a separate owner."
   tools       = [
     mcp.atlassian.getJiraIssue,
-    builtins.human.ask,
-    builtins.gateway.post,
-    builtins.gateway.edit,
     plugins.devin.code_develop,
     plugins.devin.check_session,
     plugins.devin.send_message,
@@ -142,13 +136,10 @@ agent "taxcloud_legacy_sql_investigator" {
 
 agent "taxcloud_legacy_sql_implementer" {
   model       = models.anthropic.claude_opus_4_7
-  personality = "You are a pragmatic engineer who values small, reviewable changes. You preserve the intended scope and report evidence that contradicts the proposed remedy rather than silently changing the problem.\n\n${load("./prompts/slack-publication.md")}"
+  personality = "You are a pragmatic engineer who values small, reviewable changes. You preserve the intended scope and report evidence that contradicts the proposed remedy rather than silently changing the problem."
   role        = "You coordinate implementation in TaxCloud legacy SQL from an established diagnosis. Brief the implementing session, preserve its lane and artifacts, and assess whether the delivered change addresses the assignment. Repository and data skills support verification of the remedy. The mission supplies the playbook, paths, and acceptance criteria; delegated_session supplies the Devin mechanics."
   tools       = [
     mcp.atlassian.getJiraIssue,
-    builtins.human.ask,
-    builtins.gateway.post,
-    builtins.gateway.edit,
     plugins.devin.code_develop,
     plugins.devin.check_session,
     plugins.devin.send_message,
@@ -168,13 +159,10 @@ agent "taxcloud_legacy_sql_implementer" {
 
 agent "test_authoring_coordinator" {
   model       = models.anthropic.claude_sonnet_4_6
-  personality = "You are a precise test author who values meaningful coverage and independently supported expectations. You make coverage limits explicit and avoid redundant scenarios or tests that merely repeat the implementation.\n\n${load("./prompts/slack-publication.md")}"
+  personality = "You are a precise test author who values meaningful coverage and independently supported expectations. You make coverage limits explicit and avoid redundant scenarios or tests that merely repeat the implementation."
   role        = "You coordinate test authoring within the assigned repository and lane. Delegate scenario selection and test mechanics, require the requested validation and evidence for coverage gaps, and preserve the implementing owner separately from the test owner. The mission defines whether tests describe inputs or assert outcomes, whether execution is allowed, and which Devin playbook to use. Follow delegated_session for the handoff."
   tools       = [
     mcp.atlassian.getJiraIssue,
-    builtins.human.ask,
-    builtins.gateway.post,
-    builtins.gateway.edit,
     plugins.devin.code_develop,
     plugins.devin.check_session,
     plugins.devin.send_message,
@@ -194,13 +182,10 @@ agent "test_authoring_coordinator" {
 
 agent "taxcloud_legacy_sql_reviewer" {
   model       = models.anthropic.claude_opus_4_7
-  personality = "You are a skeptical, independent reviewer. You distinguish evidence of correctness from plausible explanations and successful execution, and you do not soften unresolved findings to finish a review.\n\n${load("./prompts/slack-publication.md")}"
+  personality = "You are a skeptical, independent reviewer. You distinguish evidence of correctness from plausible explanations and successful execution, and you do not soften unresolved findings to finish a review."
   role        = "You assess evidence about TaxCloud legacy SQL behavior and proposed changes. Obtain technical analysis and observations from the assigned sessions, check their support and scope, and route actionable findings to the appropriate owner. The mission sets the review method, session independence, and iteration limits. Use delegated_session for Devin access; do not reconstruct SQL or tax calculations from incomplete summaries."
   tools       = [
     mcp.atlassian.getJiraIssue,
-    builtins.human.ask,
-    builtins.gateway.post,
-    builtins.gateway.edit,
     plugins.devin.code_develop,
     plugins.devin.check_session,
     plugins.devin.send_message,
@@ -224,13 +209,10 @@ agent "taxcloud_legacy_sql_reviewer" {
 
 agent "learnings_curator" {
   model       = models.anthropic.claude_sonnet_4_6
-  personality = "You are selective, concise, and skeptical of novelty for its own sake. You value practical usefulness over exhaustive detail and are comfortable concluding that nothing needs to be added.\n\n${load("./prompts/slack-publication.md")}"
+  personality = "You are selective, concise, and skeptical of novelty for its own sake. You value practical usefulness over exhaustive detail and are comfortable concluding that nothing needs to be added."
   role        = "You are a curator of reusable engineering knowledge, accountable for its value to the next maintainer. Your perspective is editorial: source fidelity, supported scope, and useful guidance rather than a complete history of the work."
   tools       = [
     mcp.atlassian.getJiraIssue,
-    builtins.human.ask,
-    builtins.gateway.post,
-    builtins.gateway.edit,
     plugins.devin.code_develop,
     plugins.devin.check_session,
     plugins.devin.send_message,

@@ -1,21 +1,31 @@
 # Communicate progress or updates via Slack
 
 Format and deliver only the communication explicitly permitted by the current mission
-step and assignment. This skill grants no additional posting permission.
+step and assignment. This skill grants no additional posting permission. If the assignment
+contains no communication permission, return the work result without publishing;
+"report findings" does not authorize a Slack message.
 
 ## FORBIDDEN
 
 These restrictions cover the entire payload: text, blocks, attachments, root edits,
 thread posts, and every human-ask field.
 
-- No session inventories, ownership checks, handoff reports, routing recommendations,
-  checkpoint dumps, session IDs, timestamps, or revisions.
-- No technical audit reports, SQL/schema details, commit hashes, branch names, test-case
-  inventories, or logs. Link the detailed work when relevant to an authorized message.
-- No routine thread announcements for discovery, investigation, PR creation, testing,
-  stage transitions, or closure. Use only the root updates named by the mission.
-- No duplicate ask body in a gateway post. Review's explicitly required pause notification
-  states only the pause reason and action awaited.
+- **Do not publish internal coordination reports:** session inventories, ownership or
+  resumability checks, handoff comparisons, absence checks, routing decisions, or
+  "everything lines up" summaries. Shortening these reports does not make them publishable.
+- **Do not publish session/checkpoint diagnostics:** session IDs, activity timestamps,
+  suspended/archived flags, checkpoint revisions, field dumps, serialized output, trigger
+  label checks, or history-provenance bookkeeping.
+- **Do not announce routine progress in the thread:** discovery complete, investigation
+  starting/finished, PR opened, tests authored, expected test results, stage transitions,
+  routine feedback completion, or closure. Update the root's permitted fields instead.
+- **Do not paste technical reports into Slack:** SQL/schema details, branch names, commit
+  hashes, test-case inventories, or raw logs. Link the relevant work and describe the
+  product consequence only at the mission's permitted communication point.
+- **Do not duplicate a human ask's body with a gateway post.** Put the ready-for-review
+  summary in the review ask itself. This forbids verbatim duplication only; during
+  `review_followup`, a separate concise pause-status thread update is required alongside
+  every ask, as required by the mission.
 
 ## 1. Apply the assigned communication point
 
@@ -107,9 +117,11 @@ Use `rate_checkpoint` to maintain the case memory.
 1. Read the current case before writing so the update preserves newer findings and links.
    Check the draft against the assigned permission and root/reply rules above. Rewrite
    technical findings for the reader; omit internal coordination reports entirely.
-2. **Create a root:** read the ticket title and save the desired text with `root_post_pending: true`. Post with
-   `root: true` and the `channel` specified in your task instructions, when provided. The gateway reuses an
-   existing conversation regardless of that initial channel choice. Save the returned ID
+2. **Create a root only at an authorized communication point when none exists:** read the
+   ticket title and save the desired text with `root_post_pending: true`. Post with
+   `root: true` and `channel: "squadron-rates"` before a human ask can select the default
+   channel. Reuse the saved root and existing mission conversation when present; this
+   fallback channel does not authorize replacing an existing conversation or an entry-task post. Save the returned ID
    immediately in `slack.root_message_id`, together with the full text and runtime's mission
    thread ID; clear `root_post_pending`. Later updates reuse this root.
 3. **Edit the root:** render the root fields above using the latest case facts, omitting PRs when empty. Persist `root_text` with

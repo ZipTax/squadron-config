@@ -520,10 +520,16 @@ mission "rate_finalize" {
       Follow rate_case for executable follow-ups: ask_agent can clarify prior results but
       cannot send corrections, publish an update, or open the operator wait.
 
-      REQUIRED pause update: immediately before each review or dependency ask, use
-      builtins.gateway.post for a concise pause reason and action awaited, then open the ask.
-      Example: "Staging verification is blocked by an incorrect rate; please confirm the
-      corrected fix is deployed." Use case_slack; keep choices and results in the ask.
+      REQUIRED pause update: every review-followup iteration and every pause for operator
+      input needs a concise thread update followed by a builtins.human.ask without
+      timeout_seconds. Post the update through builtins.gateway.post immediately before
+      each review or dependency ask: the ask blocks until answered, so posting afterward
+      would leave the operator without the update while waiting. State the result or pause
+      reason and what is awaited; keep the choices in the ask and do not duplicate its body.
+      Use case_slack to reuse the case conversation; if none exists, establish the root in
+      squadron-rates at this communication point before the update and ask.
+      Example: "Staging verification passed; ready for your review or merge confirmation."
+      Keep this task open on the ask, then act on the answer and repeat until section 4 closes review.
 
       # 1. Collect current work and wait
 

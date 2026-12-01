@@ -118,6 +118,7 @@ skill "rate_case" {
 }
 
 skill "case_slack" {
-  description  = "Load to format and deliver a rate-case message explicitly permitted by the current mission step and assignment. Grants no additional posting permission."
+  description  = "Load before an explicitly permitted rate-case message to obtain gateway.post, gateway.edit, and human.ask with their communication instructions. Grants no additional posting permission."
   instructions = load("./skills/case_slack.md")
+  tools = [builtins.gateway.post, builtins.gateway.edit, builtins.human.ask]
 }

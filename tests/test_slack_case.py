@@ -66,6 +66,9 @@ class SlackCaseContract(unittest.TestCase):
     def test_minimal_routes_and_stage_capabilities(self):
         with (ROOT / 'agents.hcl').open() as source:
             agents = blocks(unquote_keys(hcl2.load(source))['agent'])
+        communication_tools = {'${builtins.human.ask}', '${builtins.gateway.post}', '${builtins.gateway.edit}'}
+        skills = blocks(unquote_keys(hcl2.loads((ROOT / 'skills.hcl').read_text()))['skill'])
+        self.assertLessEqual(communication_tools, set(skills['case_slack']['tools']))
         for name in ('rate_triage', 'rate_fix', 'rate_finalize'):
             config = mission(name)
             required = {key for key, value in blocks(config['input']).items() if 'default' not in value}
@@ -74,7 +77,7 @@ class SlackCaseContract(unittest.TestCase):
             for task in blocks(config['task']).values():
                 for ref in task['agents']:
                     agent = agents[ref.removeprefix('${agents.').removesuffix('}')]
-                    self.assertLessEqual({'${builtins.human.ask}', '${builtins.gateway.post}', '${builtins.gateway.edit}'}, set(agent['tools']))
+                    self.assertTrue(communication_tools.isdisjoint(agent['tools']))
                     self.assertLessEqual({'${skills.rate_case}', '${skills.case_slack}'}, set(agent['skills']))
 
 
