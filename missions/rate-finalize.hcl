@@ -197,6 +197,7 @@ mission "rate_finalize" {
 
   task "enter_finalize" {
     objective = <<-EOT
+      Load rate_comms at task start so its restrictions govern every communication decision.
       No Slack communication in this task: no posts, edits, or human asks.
       Include "No Slack communication" in every call_agent assignment. Restore the saved
       case and message references for the work that follows; do not publish the handoff checks.
@@ -211,8 +212,9 @@ mission "rate_finalize" {
 
       # 2. Restore the case and saved Slack references
 
-      Apply rate_case for ${inputs.issue}. Read the saved Slack root and mission thread references
-      without creating or editing a message.
+      Apply rate_case for ${inputs.issue}. Recover slack.root_message_id and the saved root
+      text from the checkpoint without creating or editing a message. Carry them into subsequent
+      assignments so permitted root updates edit that message instead of posting a new root.
       Save accepted state before routing. Use legacy inputs only to recover missing fields.
 
       Choose the remaining close-out work for ${inputs.issue}, entering at ${inputs.entry_stage}
@@ -276,14 +278,14 @@ mission "rate_finalize" {
       Slack communication is permitted only at the points below. No other posts, edits,
       or human asks. Carry the applicable permission into every call_agent assignment;
       if it needs no communication, say "No Slack communication."
-      Load case_slack at task start so its restrictions govern every communication decision.
+      Load rate_comms at task start so its restrictions govern every communication decision.
 
       - Section 1: root status. Section 4: accepted Cause and a screened human dependency via blocked_run. No verdict posts.
 
       # 1. Restore the case and publish the stage status
 
       Apply rate_case for ${inputs.issue} at `verify_wai`.
-      Use case_slack to publish root status ":mag: Verifying working-as-intended".
+      Use rate_comms to publish root status ":mag: Verifying working-as-intended".
 
       Independently assess the working-as-intended conclusion for ${inputs.issue}.
       Repository: ${inputs.repo_url}; base branch: ${inputs.base_branch}.
@@ -307,7 +309,7 @@ mission "rate_finalize" {
 
       # 4. Finish or pause
 
-      Use case_slack to update the root Cause with accepted findings. Keep the independent
+      Use rate_comms to update the root Cause with accepted findings. Keep the independent
       verification conclusion and evidence on Jira.
       On WAI_CONFIRMED, ask Devin to explain the finding on Jira using writing-ticket-updates.
       On WAI_REFUTED, allow the declared triage route only when the stored wai_refire_count < 1.
@@ -386,14 +388,14 @@ mission "rate_finalize" {
       Slack communication is permitted only at the points below. No other posts, edits,
       or human asks. Carry the applicable permission into every call_agent assignment;
       if it needs no communication, say "No Slack communication."
-      Load case_slack at task start so its restrictions govern every communication decision.
+      Load rate_comms at task start so its restrictions govern every communication decision.
 
       - Section 1: root status. Section 4: lessons PR links and a screened human dependency via blocked_run.
 
       # 1. Restore the case and publish the stage status
 
       Apply rate_case for ${inputs.issue} at `record_learnings`.
-      Use case_slack to publish root status ":memo: Recording lessons".
+      Use rate_comms to publish root status ":memo: Recording lessons".
 
       Ask the Devin sessions that worked on ${inputs.issue} for difficult-to-discover,
       worthwhile lessons, following learnings_capture for collection, writeback, and PR review.
@@ -438,7 +440,7 @@ mission "rate_finalize" {
       into Jira questions or automatically restart investigation or audit.
       No qualifying lessons is a successful outcome.
 
-      Add accepted lessons PRs as labeled links in the root using case_slack.
+      Add accepted lessons PRs as labeled links in the root using rate_comms.
 
       Save the lessons outcome and all confirmed PRs through rate_checkpoint. When this
       work is settled, leave the case active and hand it to review_followup.
@@ -500,7 +502,7 @@ mission "rate_finalize" {
       Slack communication is permitted only at the points below. No other posts, edits,
       or human asks. Carry the applicable permission into every call_agent assignment;
       if it needs no communication, say "No Slack communication."
-      Load case_slack at task start so its restrictions govern every communication decision.
+      Load rate_comms at task start so its restrictions govern every communication decision.
 
       - Sections 1–3: keep the root's Cause, Status, and PR links current as review work changes.
       - Section 1: required review update and human ask, including the latest assessed results.
@@ -510,11 +512,11 @@ mission "rate_finalize" {
       Keep ${inputs.issue} available for feedback until its PRs merge or the operator ends
       review. Feedback may require corrections, another audit, or verification after manual
       staging deployment. Use rate_case for context, rate_checkpoint for progress, and
-      case_slack for root updates and questions.
+      rate_comms for root updates and questions.
 
       Delegate the Slack update, operator question, and Devin follow-ups to the task agent.
       These tools belong to the agent; their absence from the commander's tool list does
-      not make them unavailable. Skills such as case_slack and delegated_session guide
+      not make them unavailable. Skills such as rate_comms and delegated_session guide
       that agent's tool use. If the task agent reports a missing capability,
       obtain its tool error or unavailable-tool details before treating the work as interrupted.
       Follow rate_case for executable follow-ups: ask_agent can clarify prior results but
@@ -526,7 +528,7 @@ mission "rate_finalize" {
       each review or dependency ask: the ask blocks until answered, so posting afterward
       would leave the operator without the update while waiting. State the result or pause
       reason and what is awaited; keep the choices in the ask and do not duplicate its body.
-      Use case_slack to reuse the case conversation; if none exists, establish the root in
+      Use rate_comms to reuse the case conversation; if none exists, establish the root in
       squadron-rates at this communication point before the update and ask.
       Example: "Staging verification passed; ready for your review or merge confirmation."
       Keep this task open on the ask, then act on the answer and repeat until section 4 closes review.
@@ -537,7 +539,7 @@ mission "rate_finalize" {
          including lessons PRs. On resume, reconcile the saved pending action before
          resending work. Check step 4's completion criteria before assigning more work.
       2. If the case remains open, save next entry rate_finalize/review_followup and use
-         case_slack to refresh the root's accepted Cause and PR links, with status
+         rate_comms to refresh the root's accepted Cause and PR links, with status
          ":eyes: Awaiting review". End EVERY iteration with
          a delegated builtins.human.ask without timeout_seconds. Wait for the answer through
          the task agent so the operator can direct the next correction, confirm staging
@@ -549,7 +551,7 @@ mission "rate_finalize" {
          deployed to staging. If applicable, provide any relevant deployment details so I
          can verify the fix. Let me know when the PRs are merged."
          For later asks, briefly address the operator's last request and ask "What's next?"
-         Use case_slack for wording and links, including additional_context.
+         Use rate_comms for wording and links, including additional_context.
          Offer the same actions with free text for detailed feedback:
          - "Re-audit": assess current work and direct corrections through step 2.
          - "Verify staging (deployment done)": verify the confirmed staging deployment in step 3.
@@ -563,7 +565,7 @@ mission "rate_finalize" {
       2. Direct investigation, fix, case, Bruno, and lesson changes to their recorded owners
          through delegated_session, preserving each owner's file lane. Update the root as
          corrections change the active work, accepted Cause, or PR links; preserve its summary format.
-      3. Use case_slack to publish root status ":microscope: Auditing". Use evidence_gate,
+      3. Use rate_comms to publish root status ":microscope: Auditing". Use evidence_gate,
          ab_audit, and txc_rate_audit to assess changed work with fresh captures.
          Have the Bruno owner review automatic staging CI:
          should-change tests fail before staging deployment and pass after it;
@@ -588,7 +590,7 @@ mission "rate_finalize" {
       review ask. Starting a run, receiving a session reply, or obtaining a passing result
       completes only part of this work; none is a task completion condition.
 
-      1. Update the Slack root through case_slack to ":test_tube: Verifying in staging".
+      1. Update the Slack root through rate_comms to ":test_tube: Verifying in staging".
          Verification starting is routine progress, so it needs no thread announcement.
       2. Send the verification request to the existing Bruno session. Include the saved
          attempt link from before staging deployment and a cutoff: the reported staging
@@ -620,7 +622,7 @@ mission "rate_finalize" {
          and a labeled result link in that ask, for example: "Staging verification passed:
          the affected orders now retain the expected city tax, and regression checks passed.
          <attempt-url|Verification results>. What should I review or change next?"
-         Adapt the summary to observed results. Keep the root current and apply case_slack's
+         Adapt the summary to observed results. Keep the root current and apply rate_comms's
          required review pause update; put the result summary in the ask, not another report.
          Keep this task open on the ask so the operator can request corrections or end review.
 
@@ -632,7 +634,7 @@ mission "rate_finalize" {
       and no pending work. On "End review", close by operator choice and retain remaining work.
       Merge ends this workflow even if staging checks remain unperformed; retain that fact
       without claiming verification passed. Production checks require an explicit request.
-      On closure, use case_slack to set ":white_check_mark: Closed".
+      On closure, use rate_comms to set ":white_check_mark: Closed".
       An interrupted wait retains review_followup as the next entry so the operator can resume.
       Saving that entry does not keep the mission running: while awaiting an answer, keep
       the delegated ask active rather than submitting interrupted and calling task_complete.

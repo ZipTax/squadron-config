@@ -107,7 +107,7 @@ agent "session_scout" {
     mcp.atlassian.getJiraIssue,
     mcp.atlassian.editJiraIssue
   ]
-  skills      = [skills.question_screen, skills.delegated_session, skills.blocked_run, skills.bridge, skills.rate_case, skills.case_slack, skills.rate_checkpoint]
+  skills      = [skills.question_screen, skills.delegated_session, skills.blocked_run, skills.bridge, skills.rate_case, skills.case_slack, skills.rate_comms, skills.rate_checkpoint]
 }
 
 agent "taxcloud_legacy_sql_investigator" {
@@ -130,7 +130,7 @@ agent "taxcloud_legacy_sql_investigator" {
     skills.txc_production_evidence,
     skills.sme_writeback,
     skills.blocked_run, skills.bridge,
-    skills.rate_case, skills.case_slack, skills.rate_checkpoint
+    skills.rate_case, skills.case_slack, skills.rate_comms, skills.rate_checkpoint
   ]
 }
 
@@ -153,7 +153,7 @@ agent "taxcloud_legacy_sql_implementer" {
     skills.txc_staging_access,
     skills.txc_production_evidence,
     skills.blocked_run, skills.bridge,
-    skills.rate_case, skills.case_slack, skills.rate_checkpoint
+    skills.rate_case, skills.case_slack, skills.rate_comms, skills.rate_checkpoint
   ]
 }
 
@@ -176,7 +176,7 @@ agent "test_authoring_coordinator" {
     skills.session_lane,
     skills.evidence_gate,
     skills.blocked_run, skills.bridge,
-    skills.rate_case, skills.case_slack, skills.rate_checkpoint
+    skills.rate_case, skills.case_slack, skills.rate_comms, skills.rate_checkpoint
   ]
 }
 
@@ -203,7 +203,7 @@ agent "taxcloud_legacy_sql_reviewer" {
     skills.verdict_loop,
     skills.sme_writeback,
     skills.blocked_run, skills.bridge,
-    skills.rate_case, skills.case_slack, skills.rate_checkpoint
+    skills.rate_case, skills.case_slack, skills.rate_comms, skills.rate_checkpoint
   ]
 }
 
@@ -226,6 +226,6 @@ agent "learnings_curator" {
     skills.evidence_gate,
     skills.learnings_capture,
     skills.blocked_run, skills.bridge,
-    skills.rate_case, skills.case_slack, skills.rate_checkpoint
+    skills.rate_case, skills.case_slack, skills.rate_comms, skills.rate_checkpoint
   ]
 }

@@ -25,9 +25,8 @@ thread posts, and every human-ask field.
   hashes, test-case inventories, or raw logs. Link the relevant work and describe the
   product consequence only at the mission's permitted communication point.
 - **Do not duplicate a human ask's body with a gateway post.** Put the ready-for-review
-  summary in the review ask itself. This forbids verbatim duplication only; during
-  `review_followup`, a separate concise pause-status thread update is required alongside
-  every ask, as required by the mission.
+  summary in the review ask itself. A separate concise pause-status update is appropriate
+  only when the workflow explicitly requires it; keep it distinct from the ask.
 
 ## 1. Apply the assigned communication point
 
@@ -35,15 +34,23 @@ Before each call, match its purpose to the permission in the assignment and chec
 actual draft against FORBIDDEN and the format below. If no permission applies, send nothing
 and continue the work. Completing an analysis or reaching a verdict does not authorize a post.
 
-For a named human-dependency step, use `blocked_run`: update the root status, ask through
-`builtins.human.ask`, and restore status after the answer permits work. Product questions
-follow its Jira path. The ask supplies the thread message; add a separate pause notification
-only where review_followup explicitly requires one, immediately before the ask.
+For an authorized question, state the decision needed and its consequence, then use
+`builtins.human.ask`. The ask supplies the thread message. Follow the workflow's procedure
+for saving the question, waiting for an answer, and continuing work.
 
 Thread messages are only for review follow-up or a question requiring an answer.
-Keep verification conclusions and supporting evidence on Jira; update the root only at
-its named step. During review, keep the root current and include the latest assessed
-result and next decision in the review ask. Do not turn intermediate results into reports.
+Keep supporting evidence in the linked work; update the root only at its named step.
+During review, keep the root current and include the latest assessed result and next
+decision in the review ask. Do not turn intermediate results into reports.
+
+Examples of the publication check:
+- Discovery returns session ownership and a recommended entry: no thread post.
+- An evidence pull completes: no completion announcement.
+- An assessment identifies needed corrections: continue work; ask only if a human
+  decision is required. A request to "report findings" does not authorize publication.
+
+Check each new draft, including after session replies; checking an earlier message does
+not cover the next one.
 
 ## 2. Compose the root
 
@@ -97,12 +104,9 @@ rate. Please confirm the intended treatment on <jira-url|the ticket> so the fix 
 Apply the same guidance to every visible human-ask field, including `additional_context`;
 omit it when the question is self-contained. Do not paste internal reports or checkpoints.
 
-The final ready-for-review summary links the fix, tests, and lessons PRs, briefly states
-readiness and material limits, and requests feedback and staging follow-up. For example:
-"Ready for review: <fix-pr-url|Fix and cases>, <bruno-pr-url|API tests>, <lessons-pr-url|Lessons>.
-A/B checks support the correction; API tests reproduce the issue before staging deployment.
-Please follow up when the fix is deployed to staging. If applicable, provide any relevant
-deployment details so I can verify the fix."
+The final ready-for-review summary links the relevant PRs, briefly states readiness and
+material limits, and asks for the next decision. Use the workflow's review instructions
+for the required follow-up.
 Adapt this to assessed facts; a PR proposes a correction, while test results provide evidence.
 Use clickable `<actual-url|label>` links from the case record or tool results so readers can
 open the detailed findings and evidence without reproducing them in Slack.
@@ -114,7 +118,9 @@ verification result needs no separate reply.
 
 Use the configured case-memory instructions to read and save the case.
 
-1. Read the current case before writing so the update preserves newer findings and links.
+1. Read the current case before writing, including `slack.root_message_id` and the saved
+   root text, so the update preserves newer findings and links. A saved root ID selects
+   `gateway.edit`, including after restart; do not post a replacement root.
    Check the draft against the assigned permission and root/reply rules above. Rewrite
    technical findings for the reader; omit internal coordination reports entirely.
 2. **Create a root only at an authorized communication point when none exists:** read the
@@ -126,7 +132,7 @@ Use the configured case-memory instructions to read and save the case.
    immediately in `slack.root_message_id`, together with the full text and runtime's mission
    thread ID; clear `root_post_pending`. Later updates reuse this root.
 3. **Edit the root:** render the root fields above using the latest case facts, omitting PRs when empty. Persist `root_text` with
-   `update_pending: true`, then call `gateway.edit` with the saved ID and complete text.
+   `update_pending: true`, then call `gateway.edit` with `id: slack.root_message_id` and complete text.
    On success, save `published_text` and clear `update_pending`.
 4. **Post a permitted reply:** routing comes from the mission thread; omit payload routing
    keys. Record the last confirmed update in `last_update` so resumption skips delivered replies.

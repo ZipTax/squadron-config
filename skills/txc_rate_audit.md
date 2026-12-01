@@ -4,7 +4,7 @@
 
 You own evidence acceptance and correction routing. Use `ab_audit` for acceptance criteria.
 The report supports evidence acceptance, not Slack publication. Use only the mission's
-named communication points and case_slack's wording; continue corrections within the task.
+named communication points and rate_comms's wording; continue corrections within the task.
 
 ## Work with Devin
 

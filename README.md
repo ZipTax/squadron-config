@@ -25,12 +25,17 @@ When writing a task objective:
 
 1. State the work, ordering, and acceptance criteria. Agent selection and persona already come
    from configuration; write the steps directly, such as "Publish the root status using
-   case_slack."
+   rate_comms for a rate mission."
 2. Distinguish Squadron actions from Devin work: "Ask the existing fix session to correct the
    regression, then assess its returned evidence." A Squadron agent and a Devin session are
    separate participants; reusing an agent profile does not identify an existing Devin session.
 3. Put repeated procedures in skills and task-specific decisions in the objective. Supply
    Devin with the relevant assignment and context; it does not inherit the mission objective.
+
+Rate missions load `rate_comms`, whose configured instructions include `case_slack` and
+rate-specific guidance together. Shared agents also offer `case_slack` for other workflows;
+rate work does not need to load both. Keep shared Slack rules in `case_slack` so corrections
+apply to both skills.
 
 For the rate workflow, see [phase ownership and routing](docs/rate-ticket-orchestration.md).
 

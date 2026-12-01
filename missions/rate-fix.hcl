@@ -218,6 +218,7 @@ mission "rate_fix" {
 
   task "enter_fix" {
     objective = <<-EOT
+      Load rate_comms at task start so its restrictions govern every communication decision.
       No Slack communication in this task: no posts, edits, or human asks.
       Include "No Slack communication" in every call_agent assignment. Restore the saved
       case and message references for the work that follows; do not publish the handoff checks.
@@ -232,8 +233,9 @@ mission "rate_fix" {
 
       # 2. Restore the case and saved Slack references
 
-      Apply rate_case for ${inputs.issue}. Read the saved Slack root and mission thread references
-      without creating or editing a message.
+      Apply rate_case for ${inputs.issue}. Recover slack.root_message_id and the saved root
+      text from the checkpoint without creating or editing a message. Carry them into subsequent
+      assignments so permitted root updates edit that message instead of posting a new root.
       Save accepted state before routing. Use legacy inputs only to recover missing fields.
 
       Confirm the state needed to enter ${inputs.entry_stage} for ${inputs.issue}.
@@ -314,14 +316,14 @@ mission "rate_fix" {
       Slack communication is permitted only at the points below. No other posts, edits,
       or human asks. Carry the applicable permission into every call_agent assignment;
       if it needs no communication, say "No Slack communication."
-      Load case_slack at task start so its restrictions govern every communication decision.
+      Load rate_comms at task start so its restrictions govern every communication decision.
 
       - Section 1: root status. Section 4: PR links, accepted Cause, and a screened human dependency via blocked_run.
 
       # 1. Restore the case and publish the stage status
 
       Apply rate_case for ${inputs.issue} at `develop`.
-      Use case_slack to publish root status ":hammer: Fixing".
+      Use rate_comms to publish root status ":hammer: Fixing".
 
       Obtain a reviewable fix for ${inputs.issue} in ${inputs.repo_url} from the supplied diagnosis.
 
@@ -353,7 +355,7 @@ mission "rate_fix" {
 
       # 4. Finish or pause
 
-      When the fix PR is ready, add its labeled link to the root's PR list using case_slack.
+      When the fix PR is ready, add its labeled link to the root's PR list using rate_comms.
       If findings need revision, have the investigation session assess them before changing
       the accepted Cause.
 
@@ -448,14 +450,14 @@ mission "rate_fix" {
       Slack communication is permitted only at the points below. No other posts, edits,
       or human asks. Carry the applicable permission into every call_agent assignment;
       if it needs no communication, say "No Slack communication."
-      Load case_slack at task start so its restrictions govern every communication decision.
+      Load rate_comms at task start so its restrictions govern every communication decision.
 
       - Section 1: root status. Section 4: PR links and a screened human dependency via blocked_run.
 
       # 1. Restore the case and publish the stage status
 
       Apply rate_case for ${inputs.issue} at `author_tests`.
-      Use case_slack to publish root status ":test_tube: Testing".
+      Use rate_comms to publish root status ":test_tube: Testing".
 
       Obtain ratevariant coverage for ${inputs.issue} on the existing fix branch.
 
@@ -481,7 +483,7 @@ mission "rate_fix" {
 
       # 4. Finish or pause
 
-      Keep the root's PR links current using case_slack.
+      Keep the root's PR links current using rate_comms.
 
       Completed coverage proceeds to audit, including justified limits for the auditor to assess.
       For a blocking human dependency, apply question_screen and delegate blocked_run to
@@ -556,14 +558,14 @@ mission "rate_fix" {
       Slack communication is permitted only at the points below. No other posts, edits,
       or human asks. Carry the applicable permission into every call_agent assignment;
       if it needs no communication, say "No Slack communication."
-      Load case_slack at task start so its restrictions govern every communication decision.
+      Load rate_comms at task start so its restrictions govern every communication decision.
 
       - Section 1: root status. Section 4: a screened human dependency via blocked_run. No audit-report posts.
 
       # 1. Restore the case and publish the stage status
 
       Apply rate_case for ${inputs.issue} at `audit`.
-      Use case_slack to publish root status ":microscope: Auditing".
+      Use rate_comms to publish root status ":microscope: Auditing".
 
       Judge the ratevariant evidence for ${inputs.issue} and coordinate evidenced corrections.
 
@@ -697,14 +699,14 @@ mission "rate_fix" {
       Slack communication is permitted only at the points below. No other posts, edits,
       or human asks. Carry the applicable permission into every call_agent assignment;
       if it needs no communication, say "No Slack communication."
-      Load case_slack at task start so its restrictions govern every communication decision.
+      Load rate_comms at task start so its restrictions govern every communication decision.
 
       - Section 1: root status. Section 4: PR links and a screened human dependency via blocked_run.
 
       # 1. Restore the case and publish the stage status
 
       Apply rate_case for ${inputs.issue} at `bruno_tests`.
-      Use case_slack to publish root status ":writing_hand: Authoring Bruno tests".
+      Use rate_comms to publish root status ":writing_hand: Authoring Bruno tests".
 
       Obtain API regression coverage for ${inputs.issue} after a SATISFACTORY audit.
 
@@ -737,7 +739,7 @@ mission "rate_fix" {
 
       # 4. Finish or pause
 
-      Add the Bruno PR's labeled link to the root using case_slack.
+      Add the Bruno PR's labeled link to the root using rate_comms.
 
       Completed work proceeds to finalization. Continue technical corrections while making
       progress. If progress stalls or more information is needed, ask the operator with

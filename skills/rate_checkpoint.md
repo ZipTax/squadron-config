@@ -46,7 +46,10 @@ with the run. The checkpoint stores their identifiers and concise conclusions so
 not acquire a second, drifting copy.
 
 Preserve complete accepted findings and the full Slack root text. Missing `case_state`
-means active; populate optional fields as their work is reached.
+means active; populate optional fields as their work is reached. Save `slack.root_message_id`
+immediately after root creation and preserve it across revisions, routing, and restarts.
+On recovery, supply that ID and the latest saved root text for subsequent root edits;
+a new run is not a reason to create another root.
 
 ## Map accepted results
 

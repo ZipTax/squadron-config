@@ -35,11 +35,11 @@ and `blocked_run`'s unresolved-ask exit conditions.
 3. Store the continuation supplied by the caller or router so interrupted work can resume.
    Route selection, destination inputs, and stage prerequisites belong to the missions.
 
-Field mappings and write rules belong to `rate_checkpoint`. Slack presentation belongs
-to `case_slack`; the mission selects when each update occurs. Supply `squadron-rates`
-as the initial channel in communication assignments when no case conversation exists;
-reuse the existing conversation otherwise. This fallback does not authorize an extra post.
-See the [Slack example flow](../docs/slack-rate-workflow.md#example-root-changes-and-thread-replies).
+Field mappings and write rules belong to `rate_checkpoint`. Rate communication belongs
+to `rate_comms`, which includes the shared `case_slack` instructions; the mission selects
+when each update occurs. Preserve `slack.root_message_id` and the saved root text across
+handoffs, and supply them in communication assignments so subsequent updates edit the
+existing message. Reload them from the checkpoint on restart.
 
 ## Finish
 

@@ -59,26 +59,31 @@ class SlackCaseContract(unittest.TestCase):
             skills = blocks(unquote_keys(hcl2.load(source))['skill'])
         import re
         for skill in skills.values():
-            match = re.search(r'load\("([^\"]+)"\)', skill['instructions'])
-            self.assertIsNotNone(match)
-            self.assertTrue((ROOT / match.group(1)).is_file())
+            matches = re.findall(r'load\("([^\"]+)"\)', skill['instructions'])
+            self.assertTrue(matches)
+            for path in matches:
+                self.assertTrue((ROOT / path).is_file())
 
     def test_minimal_routes_and_stage_capabilities(self):
         with (ROOT / 'agents.hcl').open() as source:
             agents = blocks(unquote_keys(hcl2.load(source))['agent'])
         communication_tools = {'${builtins.human.ask}', '${builtins.gateway.post}', '${builtins.gateway.edit}'}
         skills = blocks(unquote_keys(hcl2.loads((ROOT / 'skills.hcl').read_text()))['skill'])
-        self.assertLessEqual(communication_tools, set(skills['case_slack']['tools']))
+        for name in ('case_slack', 'rate_comms'):
+            self.assertLessEqual(communication_tools, set(skills[name]['tools']))
+        self.assertIn('load("./skills/case_slack.md")', skills['rate_comms']['instructions'])
+        self.assertIn('load("./skills/rate_comms.md")', skills['rate_comms']['instructions'])
         for name in ('rate_triage', 'rate_fix', 'rate_finalize'):
             config = mission(name)
             required = {key for key, value in blocks(config['input']).items() if 'default' not in value}
             self.assertLessEqual(required, {'issue', 'entry_stage'})
             self.assertIn('${memories.rate_checkpoint}', config['memories'])
             for task in blocks(config['task']).values():
+                self.assertIn('Load rate_comms at task start', task['objective'])
                 for ref in task['agents']:
                     agent = agents[ref.removeprefix('${agents.').removesuffix('}')]
                     self.assertTrue(communication_tools.isdisjoint(agent['tools']))
-                    self.assertLessEqual({'${skills.rate_case}', '${skills.case_slack}'}, set(agent['skills']))
+                    self.assertLessEqual({'${skills.rate_case}', '${skills.case_slack}', '${skills.rate_comms}'}, set(agent['skills']))
 
 
 if __name__ == '__main__':
