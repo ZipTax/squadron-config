@@ -218,13 +218,10 @@ mission "rate_fix" {
 
   task "enter_fix" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
-
-      1. Validate the start event.
-      2. Restore the case and Slack root.
-      3. Inspect the handoff.
-      4. Select the entry.
+      Load rate_comms at task start so its restrictions govern every communication decision.
+      No Slack communication in this task: no posts, edits, or human asks.
+      Include "No Slack communication" in every call_agent assignment. Restore the saved
+      case and message references for the work that follows; do not publish the handoff checks.
 
       # 1. Validate the start event
 
@@ -234,11 +231,11 @@ mission "rate_fix" {
       events, and durably claim this event before continuing interrupted work.
       If that check rejects the event, end this run without selecting a downstream route.
 
-      # 2. Restore the case and Slack root
+      # 2. Restore the case and saved Slack references
 
-      Use `squadron-rates` as the initial channel when creating the root.
-
-      Apply rate_case for ${inputs.issue}. Use case_slack with the recorded status for this handoff.
+      Apply rate_case for ${inputs.issue}. Recover slack.root_message_id and the saved root
+      text from the checkpoint without creating or editing a message. Carry them into subsequent
+      assignments so permitted root updates edit that message instead of posting a new root.
       Save accepted state before routing. Use legacy inputs only to recover missing fields.
 
       Confirm the state needed to enter ${inputs.entry_stage} for ${inputs.issue}.
@@ -316,18 +313,17 @@ mission "rate_fix" {
 
   task "develop" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
+      Slack communication is permitted only at the points below. No other posts, edits,
+      or human asks. Carry the applicable permission into every call_agent assignment;
+      if it needs no communication, say "No Slack communication."
+      Load rate_comms at task start so its restrictions govern every communication decision.
 
-      1. Restore the case and publish the stage status.
-      2. Delegate to Devin.
-      3. Assess the result.
-      4. Finish or pause.
+      - Section 1: root status. Section 4: PR links, accepted Cause, and a screened human dependency via blocked_run.
 
       # 1. Restore the case and publish the stage status
 
       Apply rate_case for ${inputs.issue} at `develop`.
-      Use case_slack to publish root status ":hammer: Fixing".
+      Use rate_comms to publish root status ":hammer: Fixing".
 
       Obtain a reviewable fix for ${inputs.issue} in ${inputs.repo_url} from the supplied diagnosis.
 
@@ -359,7 +355,7 @@ mission "rate_fix" {
 
       # 4. Finish or pause
 
-      When the fix PR is ready, add its labeled link to the root's PR list using case_slack.
+      When the fix PR is ready, add its labeled link to the root's PR list using rate_comms.
       If findings need revision, have the investigation session assess them before changing
       the accepted Cause.
 
@@ -451,18 +447,17 @@ mission "rate_fix" {
 
   task "author_tests" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
+      Slack communication is permitted only at the points below. No other posts, edits,
+      or human asks. Carry the applicable permission into every call_agent assignment;
+      if it needs no communication, say "No Slack communication."
+      Load rate_comms at task start so its restrictions govern every communication decision.
 
-      1. Restore the case and publish the stage status.
-      2. Delegate to Devin.
-      3. Assess the result.
-      4. Finish or pause.
+      - Section 1: root status. Section 4: PR links and a screened human dependency via blocked_run.
 
       # 1. Restore the case and publish the stage status
 
       Apply rate_case for ${inputs.issue} at `author_tests`.
-      Use case_slack to publish root status ":test_tube: Testing".
+      Use rate_comms to publish root status ":test_tube: Testing".
 
       Obtain ratevariant coverage for ${inputs.issue} on the existing fix branch.
 
@@ -488,7 +483,7 @@ mission "rate_fix" {
 
       # 4. Finish or pause
 
-      Keep the root's PR links current using case_slack.
+      Keep the root's PR links current using rate_comms.
 
       Completed coverage proceeds to audit, including justified limits for the auditor to assess.
       For a blocking human dependency, apply question_screen and delegate blocked_run to
@@ -560,18 +555,17 @@ mission "rate_fix" {
 
   task "audit" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
+      Slack communication is permitted only at the points below. No other posts, edits,
+      or human asks. Carry the applicable permission into every call_agent assignment;
+      if it needs no communication, say "No Slack communication."
+      Load rate_comms at task start so its restrictions govern every communication decision.
 
-      1. Restore the case and publish the stage status.
-      2. Work with Devin.
-      3. Assess the evidence.
-      4. Finish or pause.
+      - Section 1: root status. Section 4: a screened human dependency via blocked_run. No audit-report posts.
 
       # 1. Restore the case and publish the stage status
 
       Apply rate_case for ${inputs.issue} at `audit`.
-      Use case_slack to publish root status ":microscope: Auditing".
+      Use rate_comms to publish root status ":microscope: Auditing".
 
       Judge the ratevariant evidence for ${inputs.issue} and coordinate evidenced corrections.
 
@@ -610,8 +604,6 @@ mission "rate_fix" {
       or a dead changed branch, not just failure to reproduce.
 
       # 4. Finish or pause
-
-      Use case_slack for root status updates and any blocker requiring attention.
 
       Use verdict_loop: continue while making progress; ask the operator when progress
       stalls or more information is needed. Preserve the supported verdict. On FIX_IS_NO_OP, ask Devin to verify
@@ -704,18 +696,17 @@ mission "rate_fix" {
 
   task "bruno_tests" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
+      Slack communication is permitted only at the points below. No other posts, edits,
+      or human asks. Carry the applicable permission into every call_agent assignment;
+      if it needs no communication, say "No Slack communication."
+      Load rate_comms at task start so its restrictions govern every communication decision.
 
-      1. Restore the case and publish the stage status.
-      2. Delegate to Devin.
-      3. Assess the result.
-      4. Finish or pause.
+      - Section 1: root status. Section 4: PR links and a screened human dependency via blocked_run.
 
       # 1. Restore the case and publish the stage status
 
       Apply rate_case for ${inputs.issue} at `bruno_tests`.
-      Use case_slack to publish root status ":writing_hand: Authoring Bruno tests".
+      Use rate_comms to publish root status ":writing_hand: Authoring Bruno tests".
 
       Obtain API regression coverage for ${inputs.issue} after a SATISFACTORY audit.
 
@@ -748,7 +739,7 @@ mission "rate_fix" {
 
       # 4. Finish or pause
 
-      Add the Bruno PR's labeled link to the root using case_slack.
+      Add the Bruno PR's labeled link to the root using rate_comms.
 
       Completed work proceeds to finalization. Continue technical corrections while making
       progress. If progress stalls or more information is needed, ask the operator with

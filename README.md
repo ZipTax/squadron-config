@@ -24,13 +24,18 @@ they are not separate agents or capabilities to look for in the commander's tool
 When writing a task objective:
 
 1. State the work, ordering, and acceptance criteria. Agent selection and persona already come
-   from configuration; write the steps directly, such as "Publish the root status using
-   case_slack."
+   from configuration; write the steps directly, such as "Post a message to Slack using
+   the mission-supplied communication skill."
 2. Distinguish Squadron actions from Devin work: "Ask the existing fix session to correct the
    regression, then assess its returned evidence." A Squadron agent and a Devin session are
    separate participants; reusing an agent profile does not identify an existing Devin session.
 3. Put repeated procedures in skills and task-specific decisions in the objective. Supply
    Devin with the relevant assignment and context; it does not inherit the mission objective.
+
+Communication skills include the shared [Slack reference](skills/references/case_slack.md)
+alongside their workflow-specific guidance. The reference is not a standalone skill;
+agents retain their tools, while each mission specifies when communication is allowed. Reusable procedures such as
+`blocked_run` use the mission-supplied skills for communication and case storage.
 
 For the rate workflow, see [phase ownership and routing](docs/rate-ticket-orchestration.md).
 

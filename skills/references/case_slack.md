@@ -1,9 +1,16 @@
 # Communicate progress or updates via Slack
 
+Apply these instructions to every Slack post, root edit, and human ask, including
+read-only discovery, verification, tool payloads, and follow-up iterations.
+Format and deliver only the communication explicitly permitted by the current mission
+step and assignment. These instructions grant no additional posting permission. If the assignment
+contains no communication permission, return the work result without publishing;
+"report findings" does not authorize a Slack message.
+
 ## FORBIDDEN
 
-These restrictions apply to root edits, thread posts, and every human-ask field,
-including `additional_context`.
+These restrictions cover the entire payload: text, blocks, attachments, root edits,
+thread posts, and every human-ask field.
 
 - **Do not publish internal coordination reports:** session inventories, ownership or
   resumability checks, handoff comparisons, absence checks, routing decisions, or
@@ -16,73 +23,34 @@ including `additional_context`.
   routine feedback completion, or closure. Update the root's permitted fields instead.
 - **Do not paste technical reports into Slack:** SQL/schema details, branch names, commit
   hashes, test-case inventories, or raw logs. Link the relevant work and describe the
-  product consequence only when the message qualifies under section 1.
+  product consequence only at the mission's permitted communication point.
 - **Do not duplicate a human ask's body with a gateway post.** Put the ready-for-review
-  summary in the review ask itself. This forbids verbatim duplication only; during
-  `review_followup`, a separate concise pause-status thread update is required alongside
-  every ask (see section 1).
+  summary in the review ask itself. A separate concise pause-status update is appropriate
+  only when the workflow explicitly requires it; keep it distinct from the ask.
 
-Before sending, check the message against these prohibitions and section 1's allowed
-message types. If it is only a coordination report, **send nothing**. For example,
-"Read-Only Triage Report: session suspended, fix/cases absent, no discrepancies" gets
-no thread post. If a real blocker needs human action, ask for that action and explain its
-consequence without attaching the internal report.
+## 1. Apply the assigned communication point
 
-Use these instructions before every rate-case `gateway.post`, `gateway.edit`, or
-`builtins.human.ask`, including follow-up calls after analysis or a session reply.
-Loading the skill for an earlier root edit does not replace checking the next message.
-See the [example flow](../docs/slack-rate-workflow.md#example-root-changes-and-thread-replies) for root edits versus thread posts.
+Before each call, match its purpose to the permission in the assignment and check the
+actual draft against FORBIDDEN and the format below. If no permission applies, send nothing
+and continue the work. Completing an analysis or reaching a verdict does not authorize a post.
 
-## Publication check — required before each call
+For an authorized question, state the decision needed and its consequence, then use
+`builtins.human.ask`. The ask supplies the thread message. Follow the workflow's procedure
+for saving the question, waiting for an answer, and continuing work.
 
-1. Identify whether the proposed call edits the root or sends one of section 1's
-   permitted thread messages. Completing discovery,
-   obtaining evidence, or reaching an audit verdict does not authorize a post.
-2. Check the actual draft, including every human-ask field, against FORBIDDEN and the
-   matching format below. For an allowed blocker, state the product consequence and
-   action needed; link the detailed work instead of publishing the analysis.
-3. Send only the permitted message. If no allowed purpose applies, send nothing and
-   continue the assigned work. A request to "report findings" or "post the verdict"
-   does not exempt the message from this check.
+Thread messages are only for review follow-up or a question requiring an answer.
+Keep supporting evidence in the linked work; update the root only at its named step.
+During review, keep the root current and include the latest assessed result and next
+decision in the review ask. Do not turn intermediate results into reports.
 
-Examples:
+Examples of the publication check:
+- Discovery returns session ownership and a recommended entry: no thread post.
+- An evidence pull completes: no completion announcement.
+- An assessment identifies needed corrections: continue work; ask only if a human
+  decision is required. A request to "report findings" does not authorize publication.
 
-- Discovery produces session ownership and a recommended entry: no thread post.
-- Audit gathers independent evidence: no "evidence pull complete" announcement.
-- Audit produces a technical assessment: no audit-report post. Continue corrections;
-  use `blocked_run` if a screened dependency actually requires a human decision.
-
-## 1. Decide what to publish
-
-**Update the root** for investigation, fixing, PR creation, test authoring, assessed staging
-results, and other routine progress. Keep Cause, Status, and labeled PR links current.
-PRs and expected results do not warrant separate announcements; their details are available
-in the ticket, PR, and CI.
-
-**Thread messages are only for:**
-
-- Questions requiring human input. Use `builtins.human.ask`; do not repeat its body in
-  a gateway post. In other stages the ask needs no separate thread post.
-- Review follow-up pauses (required): whenever `review_followup` calls `builtins.human.ask`
-  or reaches any pause point, such as failed staging verification, a blocked deployment,
-  or awaiting operator direction, also post a short thread update through
-  `builtins.gateway.post` stating the pause reason and the operator action awaited. Post it
-  before the ask, since a no-timeout ask blocks until answered. For example:
-  ":warning: Staging verification paused - observed 13.5%, expected 8%; awaiting proc deploy".
-  The ask holds the choices; this post keeps the thread from going silent while waiting.
-- Blockers: explain what prevents progress, its consequence, and the action needed.
-  Use `blocked_run` when human input is required.
-- The final ready-for-review summary, including the request to follow up after staging
-  deployment so the fix can be checked. Include this in the review prompt, not a second post.
-- Refutation of a prior working-as-intended conclusion: update Cause and post the corrected
-  understanding, its consequence, and the Jira findings link. This announces a reversal,
-  not routine investigation progress. WAI confirmation only updates Cause and Jira.
-
-For review follow-up questions, include only context needed for the next decision rather
-than repeating the initial review summary.
-
-An unexpected test result is a thread update only when it blocks progress;
-otherwise update only the root status.
+Check each new draft, including after session replies; checking an earlier message does
+not cover the next one.
 
 ## 2. Compose the root
 
@@ -136,12 +104,9 @@ rate. Please confirm the intended treatment on <jira-url|the ticket> so the fix 
 Apply the same guidance to every visible human-ask field, including `additional_context`;
 omit it when the question is self-contained. Do not paste internal reports or checkpoints.
 
-The final ready-for-review summary links the fix, tests, and lessons PRs, briefly states
-readiness and material limits, and requests feedback and staging follow-up. For example:
-"Ready for review: <fix-pr-url|Fix and cases>, <bruno-pr-url|API tests>, <lessons-pr-url|Lessons>.
-A/B checks support the correction; API tests reproduce the issue before staging deployment.
-Please follow up when the fix is deployed to staging. If applicable, provide any relevant
-deployment details so I can verify the fix."
+The final ready-for-review summary links the relevant PRs, briefly states readiness and
+material limits, and asks for the next decision. Use the workflow's review instructions
+for the required follow-up.
 Adapt this to assessed facts; a PR proposes a correction, while test results provide evidence.
 Use clickable `<actual-url|label>` links from the case record or tool results so readers can
 open the detailed findings and evidence without reproducing them in Slack.
@@ -151,18 +116,23 @@ verification result needs no separate reply.
 
 ## 4. Deliver and record the update
 
-Use `rate_checkpoint` to maintain the case memory.
+Use the configured case-memory instructions to read and save the case.
 
-1. Read the current case before writing so the update preserves newer findings and links.
-   Check the draft against the allowed update types and root/reply rules above. Rewrite
+1. Read the current case before writing, including `slack.root_message_id` and the saved
+   root text, so the update preserves newer findings and links. A saved root ID selects
+   `gateway.edit`, including after restart; do not post a replacement root.
+   Check the draft against the assigned permission and root/reply rules above. Rewrite
    technical findings for the reader; omit internal coordination reports entirely.
-2. **Create a root:** read the ticket title and save the desired text with `root_post_pending: true`. Post with
-   `root: true` and the `channel` specified in your task instructions, when provided. The gateway reuses an
-   existing conversation regardless of that initial channel choice. Save the returned ID
+2. **Create a root only at an authorized communication point when none exists:** read the
+   ticket title and save the desired text with `root_post_pending: true`. Post with
+   `root: true` and the initial channel supplied by the mission or assignment before a
+   human ask can select the default channel. Reuse the saved root and existing mission
+   conversation when present; this fallback channel does not authorize replacing an existing
+   conversation or an entry-task post. Save the returned ID
    immediately in `slack.root_message_id`, together with the full text and runtime's mission
    thread ID; clear `root_post_pending`. Later updates reuse this root.
 3. **Edit the root:** render the root fields above using the latest case facts, omitting PRs when empty. Persist `root_text` with
-   `update_pending: true`, then call `gateway.edit` with the saved ID and complete text.
+   `update_pending: true`, then call `gateway.edit` with `id: slack.root_message_id` and complete text.
    On success, save `published_text` and clear `update_pending`.
 4. **Post a permitted reply:** routing comes from the mission thread; omit payload routing
    keys. Record the last confirmed update in `last_update` so resumption skips delivered replies.

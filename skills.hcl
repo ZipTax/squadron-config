@@ -61,7 +61,7 @@ skill "question_screen" {
 }
 
 skill "blocked_run" {
-  description  = "Load when a rate mission resumes from, or ends on, a question that only a person can answer. Screens questions, routes operator choices to native ask-human, and prompts in Slack for answers to Jira product questions."
+  description  = "Load when a human answer blocks work or a mission resumes from that dependency. Screens questions, routes operator choices to native ask-human, and prompts in Slack for answers to Jira product questions."
   instructions = load("./skills/blocked_run.md")
 }
 
@@ -117,7 +117,7 @@ skill "rate_case" {
   instructions = load("./skills/rate_case.md")
 }
 
-skill "case_slack" {
-  description  = "Required before every rate-case gateway post/edit or human ask. Check whether publication is allowed, then compose the permitted message and preserve the saved root."
-  instructions = load("./skills/case_slack.md")
+skill "rate_comms" {
+  description  = "Load at the start of every rate task, including discovery and read-only checks, before deciding whether to communicate. Includes shared Slack rules and rate workflow guidance."
+  instructions = "${load("./skills/references/case_slack.md")}\n\n${load("./skills/rate_comms.md")}"
 }

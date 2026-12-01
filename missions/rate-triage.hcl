@@ -106,14 +106,12 @@ mission "rate_triage" {
 
   task "discover_sessions" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
+      Slack communication is permitted only at the points below. No other posts, edits,
+      or human asks. Carry the applicable permission into every call_agent assignment;
+      if it needs no communication, say "No Slack communication."
+      Load rate_comms at task start so its restrictions govern every communication decision.
 
-      1. Validate the start event.
-      2. Restore the case and Slack root.
-      3. Inspect existing work.
-      4. Assess ownership.
-      5. Finish discovery.
+      - Section 2: create or restore the root and set its status. No thread posts or human asks.
 
       # 1. Validate the start event
 
@@ -127,8 +125,10 @@ mission "rate_triage" {
 
       Use `squadron-rates` as the initial channel when creating the root.
 
-      Apply rate_case for ${inputs.issue}. Use case_slack with status ":mag: Triaging" for a
-      new case; retain the recorded status on resumption. Save accepted state before routing.
+      Apply rate_case for ${inputs.issue}. Use rate_comms with status ":mag: Triaging" for a
+      new case; retain the recorded status on resumption. Recover slack.root_message_id and
+      the saved root text from the checkpoint before any update; edit that message when its ID
+      exists. Preserve both for downstream assignments. Save accepted state before routing.
 
       Choose the entry for ${inputs.issue}; do not create/message a session or investigate tax
       behavior.
@@ -287,17 +287,17 @@ mission "rate_triage" {
 
   task "start_investigation" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
+      Slack communication is permitted only at the points below. No other posts, edits,
+      or human asks. Carry the applicable permission into every call_agent assignment;
+      if it needs no communication, say "No Slack communication."
+      Load rate_comms at task start so its restrictions govern every communication decision.
 
-      1. Restore the case and publish the stage status.
-      2. Delegate to Devin.
-      3. Assess and finish.
+      - Section 1: root status only. No thread posts or human asks; assessment handles dependencies.
 
       # 1. Restore the case and publish the stage status
 
       Apply rate_case for ${inputs.issue} at `start_investigation`.
-      Use case_slack to publish root status ":mag: Investigating".
+      Use rate_comms to publish root status ":mag: Investigating".
 
       Establish a read-only investigation of ${inputs.issue} using the rate_investigation skill.
 
@@ -335,17 +335,17 @@ mission "rate_triage" {
 
   task "confirm_wai" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
+      Slack communication is permitted only at the points below. No other posts, edits,
+      or human asks. Carry the applicable permission into every call_agent assignment;
+      if it needs no communication, say "No Slack communication."
+      Load rate_comms at task start so its restrictions govern every communication decision.
 
-      1. Restore the case and publish the stage status.
-      2. Delegate to Devin.
-      3. Assess and finish.
+      - Section 1: root status only. No thread posts or human asks; assessment handles dependencies.
 
       # 1. Restore the case and publish the stage status
 
       Apply rate_case for ${inputs.issue} at `confirm_wai`.
-      Use case_slack to publish root status ":mag: Investigating".
+      Use rate_comms to publish root status ":mag: Investigating".
 
       Re-examine the challenged working-as-intended conclusion for ${inputs.issue} independently.
 
@@ -390,17 +390,17 @@ mission "rate_triage" {
 
   task "continue_investigation" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
+      Slack communication is permitted only at the points below. No other posts, edits,
+      or human asks. Carry the applicable permission into every call_agent assignment;
+      if it needs no communication, say "No Slack communication."
+      Load rate_comms at task start so its restrictions govern every communication decision.
 
-      1. Restore the case and publish the stage status.
-      2. Work with Devin.
-      3. Assess and finish.
+      - Section 1: root status only. No thread posts or human asks; assessment handles dependencies.
 
       # 1. Restore the case and publish the stage status
 
       Apply rate_case for ${inputs.issue} at `continue_investigation`.
-      Use case_slack to publish root status ":mag: Investigating".
+      Use rate_comms to publish root status ":mag: Investigating".
 
       Finish the investigation of ${inputs.issue} in the Devin session selected by discovery.
 
@@ -437,17 +437,17 @@ mission "rate_triage" {
 
   task "forward_investigation" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
+      Slack communication is permitted only at the points below. No other posts, edits,
+      or human asks. Carry the applicable permission into every call_agent assignment;
+      if it needs no communication, say "No Slack communication."
+      Load rate_comms at task start so its restrictions govern every communication decision.
 
-      1. Restore the case and publish the stage status.
-      2. Work with Devin.
-      3. Assess and finish.
+      - Section 1: root status only. No thread posts or human asks; assessment handles dependencies.
 
       # 1. Restore the case and publish the stage status
 
       Apply rate_case for ${inputs.issue} at `forward_investigation`.
-      Use case_slack to publish root status ":mag: Investigating".
+      Use rate_comms to publish root status ":mag: Investigating".
 
       Use the prior investigation of ${inputs.issue} without losing its findings when the original
       Devin session can no longer be messaged.
@@ -499,17 +499,17 @@ mission "rate_triage" {
 
   task "assess_investigation" {
     objective = <<-EOT
-      Before any Slack post, edit, or human ask, load case_slack and apply its publication
-      check to that message. Completing work does not authorize a post.
+      Slack communication is permitted only at the points below. No other posts, edits,
+      or human asks. Carry the applicable permission into every call_agent assignment;
+      if it needs no communication, say "No Slack communication."
+      Load rate_comms at task start so its restrictions govern every communication decision.
 
-      1. Restore the case and publish the stage status.
-      2. Obtain and assess evidence.
-      3. Finish or pause.
+      - Section 1: root status. Section 3: accepted Cause and a screened human dependency via blocked_run.
 
       # 1. Restore the case and publish the stage status
 
       Apply rate_case for ${inputs.issue} at `assess_investigation`.
-      Use case_slack to publish root status ":mag: Investigating".
+      Use rate_comms to publish root status ":mag: Investigating".
 
       Decide whether the investigation of ${inputs.issue} supports a disposition.
       Repository: ${inputs.repo_url}; base branch: ${inputs.base_branch}. Read the WAI refire
@@ -532,7 +532,7 @@ mission "rate_triage" {
 
       # 3. Finish or pause
 
-      Before routing an accepted investigation, use case_slack to replace the root's provisional
+      Before routing an accepted investigation, use rate_comms to replace the root's provisional
       Cause with the established problem and its effect, preserving remaining uncertainty.
       Keep the detailed product-language investigation explanation on Jira; do not post
       a separate investigation summary in Slack.

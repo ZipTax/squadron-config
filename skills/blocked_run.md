@@ -1,12 +1,13 @@
 # Resolve a human dependency
 
 Apply `question_screen` first. Production-tool and access gaps follow `txc_production_evidence`
-before the operator ask. Use `rate_case` to save the question, context, and next
-entry in `human_wait`, then `case_slack` with status `:question: Blocked on question`.
+before the operator ask. Use the mission-supplied case-storage procedure to save the
+question, context, and next entry in `human_wait`. Use its communication skill to update
+the blocked status and compose the ask at the permitted point.
 
-Every `review_followup` pause or human ask counts as a blocker for Slack: post
-`case_slack`'s required pause-status thread update immediately before the ask, summarizing the
-pause reason and the operator action awaited without repeating the ask body.
+Apply this procedure at the mission's named human-dependency point. It does not authorize
+communication during discovery or other steps. Include the short pre-ask notification only
+where the mission explicitly requires it, before the ask because the ask blocks until answered.
 
 ## Keep the task waiting for the answer
 
@@ -27,7 +28,7 @@ below. Claim a bridge registration only after its tool confirms acceptance.
 1. Call `builtins.human.ask` with the ticket, decision, evidence checked, and supported
    options. This covers mechanical choices, access coordination, and unresolved date choices.
 2. Pass the answer to the owning Devin session. Save its source and assess the returned
-   result before restoring the active Slack status. A scheduling choice is not tax authority.
+   result before restoring the active Slack status. An operational choice does not establish the intended product behavior.
 3. On timeout, cancellation, or `[no human available]`, retain pending state and report
    the operator dependency. The next operator-started run resumes the recorded stage and
    mission thread; create a Jira question only when a separate product dependency warrants it.
@@ -68,4 +69,5 @@ retry only the incomplete operation so a lost response does not duplicate the qu
 
 Record `insufficient_production_evidence` when the available data supports no conclusion.
 Use the operator path for tool deployment or access. If work ends, have Devin explain
-the product-level uncertainty through `sme_writeback`, then report the outcome in Slack.
+the product-level uncertainty through `sme_writeback`. Use only the mission's named
+communication point for any Slack message.
