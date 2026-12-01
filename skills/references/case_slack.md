@@ -3,7 +3,7 @@
 Apply these instructions to every Slack post, root edit, and human ask, including
 read-only discovery, verification, tool payloads, and follow-up iterations.
 Format and deliver only the communication explicitly permitted by the current mission
-step and assignment. This skill grants no additional posting permission. If the assignment
+step and assignment. These instructions grant no additional posting permission. If the assignment
 contains no communication permission, return the work result without publishing;
 "report findings" does not authorize a Slack message.
 

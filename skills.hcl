@@ -117,14 +117,8 @@ skill "rate_case" {
   instructions = load("./skills/rate_case.md")
 }
 
-skill "case_slack" {
-  description  = "Load at task start for case communication. For rate missions, load rate_comms instead: it includes these same instructions and tools."
-  instructions = load("./skills/case_slack.md")
-  tools = [builtins.gateway.post, builtins.gateway.edit, builtins.human.ask]
-}
-
 skill "rate_comms" {
-  description  = "Load at the start of every rate task, including discovery and read-only checks, before deciding whether to communicate. Includes all case_slack rules and tools plus rate workflow guidance; no separate case_slack load is needed."
-  instructions = "${load("./skills/case_slack.md")}\n\n${load("./skills/rate_comms.md")}"
+  description  = "Load at the start of every rate task, including discovery and read-only checks, before deciding whether to communicate. Includes shared Slack rules, rate workflow guidance, and communication tools."
+  instructions = "${load("./skills/references/case_slack.md")}\n\n${load("./skills/rate_comms.md")}"
   tools = [builtins.gateway.post, builtins.gateway.edit, builtins.human.ask]
 }

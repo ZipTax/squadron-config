@@ -1,6 +1,6 @@
 # Communicate rate-case progress
 
-The shared `case_slack` instructions above apply in full. Use this rate guidance alongside
+The shared Slack instructions above apply in full. Use this rate guidance alongside
 the current task's named communication points; it grants no additional posting permission.
 
 ## Recover the message before updating it
@@ -41,7 +41,8 @@ an attached coordination report.
 
 ## Ask and keep review open
 
-Use `blocked_run` for a screened human dependency. Product questions go to Jira; ask the
+Use `rate_checkpoint` for the `human_wait` record and this skill for communication
+when applying `blocked_run` to a screened human dependency. Product questions go to Jira; ask the
 operator to follow up when answers are available. Mechanical questions go through the
 human-ask tool. Restore the root status when the answer permits work to continue.
 

@@ -69,9 +69,9 @@ class SlackCaseContract(unittest.TestCase):
             agents = blocks(unquote_keys(hcl2.load(source))['agent'])
         communication_tools = {'${builtins.human.ask}', '${builtins.gateway.post}', '${builtins.gateway.edit}'}
         skills = blocks(unquote_keys(hcl2.loads((ROOT / 'skills.hcl').read_text()))['skill'])
-        for name in ('case_slack', 'rate_comms'):
-            self.assertLessEqual(communication_tools, set(skills[name]['tools']))
-        self.assertIn('load("./skills/case_slack.md")', skills['rate_comms']['instructions'])
+        self.assertNotIn('case_slack', skills)
+        self.assertLessEqual(communication_tools, set(skills['rate_comms']['tools']))
+        self.assertIn('load("./skills/references/case_slack.md")', skills['rate_comms']['instructions'])
         self.assertIn('load("./skills/rate_comms.md")', skills['rate_comms']['instructions'])
         for name in ('rate_triage', 'rate_fix', 'rate_finalize'):
             config = mission(name)
@@ -83,7 +83,8 @@ class SlackCaseContract(unittest.TestCase):
                 for ref in task['agents']:
                     agent = agents[ref.removeprefix('${agents.').removesuffix('}')]
                     self.assertTrue(communication_tools.isdisjoint(agent['tools']))
-                    self.assertLessEqual({'${skills.rate_case}', '${skills.case_slack}', '${skills.rate_comms}'}, set(agent['skills']))
+                    self.assertNotIn('${skills.case_slack}', agent['skills'])
+                    self.assertLessEqual({'${skills.rate_case}', '${skills.rate_comms}'}, set(agent['skills']))
 
 
 if __name__ == '__main__':
