@@ -1,5 +1,7 @@
 # Communicate progress or updates via Slack
 
+Apply these instructions to every Slack post, root edit, and human ask, including
+read-only discovery, verification, tool payloads, and follow-up iterations.
 Format and deliver only the communication explicitly permitted by the current mission
 step and assignment. This skill grants no additional posting permission. If the assignment
 contains no communication permission, return the work result without publishing;
@@ -42,8 +44,6 @@ Thread messages are only for review follow-up or a question requiring an answer.
 Keep verification conclusions and supporting evidence on Jira; update the root only at
 its named step. During review, keep the root current and include the latest assessed
 result and next decision in the review ask. Do not turn intermediate results into reports.
-
-See the [example flow](../docs/slack-rate-workflow.md#example-root-changes-and-thread-replies).
 
 ## 2. Compose the root
 
@@ -112,16 +112,17 @@ verification result needs no separate reply.
 
 ## 4. Deliver and record the update
 
-Use `rate_checkpoint` to maintain the case memory.
+Use the configured case-memory instructions to read and save the case.
 
 1. Read the current case before writing so the update preserves newer findings and links.
    Check the draft against the assigned permission and root/reply rules above. Rewrite
    technical findings for the reader; omit internal coordination reports entirely.
 2. **Create a root only at an authorized communication point when none exists:** read the
    ticket title and save the desired text with `root_post_pending: true`. Post with
-   `root: true` and `channel: "squadron-rates"` before a human ask can select the default
-   channel. Reuse the saved root and existing mission conversation when present; this
-   fallback channel does not authorize replacing an existing conversation or an entry-task post. Save the returned ID
+   `root: true` and the initial channel supplied by the mission or assignment before a
+   human ask can select the default channel. Reuse the saved root and existing mission
+   conversation when present; this fallback channel does not authorize replacing an existing
+   conversation or an entry-task post. Save the returned ID
    immediately in `slack.root_message_id`, together with the full text and runtime's mission
    thread ID; clear `root_post_pending`. Later updates reuse this root.
 3. **Edit the root:** render the root fields above using the latest case facts, omitting PRs when empty. Persist `root_text` with

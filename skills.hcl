@@ -118,7 +118,7 @@ skill "rate_case" {
 }
 
 skill "case_slack" {
-  description  = "Load before an explicitly permitted rate-case message to obtain gateway.post, gateway.edit, and human.ask with their communication instructions. Grants no additional posting permission."
+  description  = "Load at the start of every task, before deciding whether to communicate. Defines required checks for all Slack posts, root edits, and human asks, and supplies their tools."
   instructions = load("./skills/case_slack.md")
   tools = [builtins.gateway.post, builtins.gateway.edit, builtins.human.ask]
 }

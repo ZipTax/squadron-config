@@ -314,7 +314,7 @@ mission "rate_fix" {
       Slack communication is permitted only at the points below. No other posts, edits,
       or human asks. Carry the applicable permission into every call_agent assignment;
       if it needs no communication, say "No Slack communication."
-      Load case_slack for wording and delivery at the permitted point.
+      Load case_slack at task start so its restrictions govern every communication decision.
 
       - Section 1: root status. Section 4: PR links, accepted Cause, and a screened human dependency via blocked_run.
 
@@ -448,7 +448,7 @@ mission "rate_fix" {
       Slack communication is permitted only at the points below. No other posts, edits,
       or human asks. Carry the applicable permission into every call_agent assignment;
       if it needs no communication, say "No Slack communication."
-      Load case_slack for wording and delivery at the permitted point.
+      Load case_slack at task start so its restrictions govern every communication decision.
 
       - Section 1: root status. Section 4: PR links and a screened human dependency via blocked_run.
 
@@ -556,7 +556,7 @@ mission "rate_fix" {
       Slack communication is permitted only at the points below. No other posts, edits,
       or human asks. Carry the applicable permission into every call_agent assignment;
       if it needs no communication, say "No Slack communication."
-      Load case_slack for wording and delivery at the permitted point.
+      Load case_slack at task start so its restrictions govern every communication decision.
 
       - Section 1: root status. Section 4: a screened human dependency via blocked_run. No audit-report posts.
 
@@ -697,7 +697,7 @@ mission "rate_fix" {
       Slack communication is permitted only at the points below. No other posts, edits,
       or human asks. Carry the applicable permission into every call_agent assignment;
       if it needs no communication, say "No Slack communication."
-      Load case_slack for wording and delivery at the permitted point.
+      Load case_slack at task start so its restrictions govern every communication decision.
 
       - Section 1: root status. Section 4: PR links and a screened human dependency via blocked_run.
 

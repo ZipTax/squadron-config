@@ -276,7 +276,7 @@ mission "rate_finalize" {
       Slack communication is permitted only at the points below. No other posts, edits,
       or human asks. Carry the applicable permission into every call_agent assignment;
       if it needs no communication, say "No Slack communication."
-      Load case_slack for wording and delivery at the permitted point.
+      Load case_slack at task start so its restrictions govern every communication decision.
 
       - Section 1: root status. Section 4: accepted Cause and a screened human dependency via blocked_run. No verdict posts.
 
@@ -386,7 +386,7 @@ mission "rate_finalize" {
       Slack communication is permitted only at the points below. No other posts, edits,
       or human asks. Carry the applicable permission into every call_agent assignment;
       if it needs no communication, say "No Slack communication."
-      Load case_slack for wording and delivery at the permitted point.
+      Load case_slack at task start so its restrictions govern every communication decision.
 
       - Section 1: root status. Section 4: lessons PR links and a screened human dependency via blocked_run.
 
@@ -500,7 +500,7 @@ mission "rate_finalize" {
       Slack communication is permitted only at the points below. No other posts, edits,
       or human asks. Carry the applicable permission into every call_agent assignment;
       if it needs no communication, say "No Slack communication."
-      Load case_slack for wording and delivery at the permitted point.
+      Load case_slack at task start so its restrictions govern every communication decision.
 
       - Sections 1–3: keep the root's Cause, Status, and PR links current as review work changes.
       - Section 1: required review update and human ask, including the latest assessed results.

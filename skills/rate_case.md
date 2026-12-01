@@ -36,7 +36,10 @@ and `blocked_run`'s unresolved-ask exit conditions.
    Route selection, destination inputs, and stage prerequisites belong to the missions.
 
 Field mappings and write rules belong to `rate_checkpoint`. Slack presentation belongs
-to `case_slack`; the mission selects when each update occurs.
+to `case_slack`; the mission selects when each update occurs. Supply `squadron-rates`
+as the initial channel in communication assignments when no case conversation exists;
+reuse the existing conversation otherwise. This fallback does not authorize an extra post.
+See the [Slack example flow](../docs/slack-rate-workflow.md#example-root-changes-and-thread-replies).
 
 ## Finish
 
