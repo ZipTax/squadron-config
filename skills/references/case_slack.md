@@ -27,8 +27,9 @@ thread posts, and every human-ask field.
 - **Do not announce answers or waits:** acknowledgements, paraphrases of an operator's
   answer, and "awaiting confirmation" or pause-status replies do not require attention.
   Act on the answer without posting a reply.
-- **Do not accompany a human ask with a gateway post.** Put the readiness summary,
-  blocker, and requested action in the ask itself; it is the single thread notification.
+- **Do not accompany a human ask with a gateway post.** State the action or decision
+  needed in the ask itself, with only facts that materially affect that decision; it is
+  the single thread notification.
 
 ## 1. Apply the assigned communication point
 
@@ -115,9 +116,11 @@ rate. Please confirm the intended treatment on <jira-url|the ticket> so the fix 
 Apply the same guidance to every visible human-ask field, including `additional_context`;
 omit it when the question is self-contained. Do not paste internal reports or checkpoints.
 
-The final ready-for-review summary links the relevant PRs, briefly states readiness and
-material limits, and asks for the next decision. Use the workflow's review instructions
-for the required follow-up.
+Review asks lead with the action or decision needed. Include only facts that change what
+the operator should do or must know to decide; omit routine successful checks, completed
+stages, and inventories of artifacts or findings. Link the specific work needed for the
+action; the root already holds the full PR list. Keep supporting detail in the linked work.
+Use the workflow's review instructions for the required follow-up.
 Adapt this to assessed facts; a PR proposes a correction, while test results provide evidence.
 Use clickable `<actual-url|label>` links from the case record or tool results so readers can
 open the detailed findings and evidence without reproducing them in Slack.

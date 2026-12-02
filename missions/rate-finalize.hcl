@@ -546,12 +546,13 @@ mission "rate_finalize" {
          Wait for the answer through the task agent so the operator can direct the next
          correction, confirm staging deployment, or finish review. Do not send a separate thread update.
          This is the common return point after steps 2 and 3 and an incomplete merge check.
-      3. For the initial ask, summarize readiness with labeled PR links, the accepted A/B
-         outcome, Bruno's results before staging deployment, and material limits or open
-         decisions. Ask "What should I review or change? Please follow up when the fix is
-         deployed to staging. If applicable, provide any relevant deployment details so I
-         can verify the fix. Let me know when the PRs are merged."
-         For later asks, briefly address the operator's last request and ask "What's next?"
+      3. For initial and later asks, lead with the specific action or decision needed.
+         Include only facts that materially affect that decision and links needed to act.
+         Do not enumerate completed stages, routine successful checks, findings, or all
+         case PRs; the root and linked work already hold those details. Include a limitation
+         only when it changes the decision. For example: "Please review <fix-pr-url|the fix>.
+         Staging verification is still pending; after deployment, select Verify staging
+         (deployment done)." Adapt the request to the actual unresolved action.
          Use rate_comms for wording and links, including additional_context.
          Offer these exact choice labels with free text for detailed feedback:
          - "Re-audit": assess current work and direct corrections through step 2.

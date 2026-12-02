@@ -72,14 +72,11 @@ maintenance that should be taxable during the applicable periods."
 **Product question:** "The ticket and published guidance disagree on the applicable rate.
 Please confirm the intended treatment on <jira-url|the ticket> so the fix can proceed."
 
-**Review ask:** "Ready for review: <fix-pr-url|Fix and cases>, <bruno-pr-url|API tests>,
-<lessons-pr-url|Lessons>. A/B checks support the correction; API tests reproduce the issue
-before staging deployment. What should I review or change? Please follow up when the fix
-is deployed to staging. If applicable, provide any relevant deployment details so I can
-verify the fix."
+**Review ask:** "Please review <fix-pr-url|the fix>. Staging verification is still pending;
+after deployment, select Verify staging (deployment done)."
 
-Adapt these to assessed facts and use actual links. Include material limitations needed
-for the decision, not test inventories or implementation reports. Later review asks need
-only the latest outcome and next decision, not the entire initial summary.
+Adapt these to assessed facts and use actual links. Include a result or limitation only
+when it materially affects the requested decision. Initial and later asks follow the same
+rule: no completed-work recap, routine check results, or artifact inventory.
 
 See the [full example flow and review choices](../docs/slack-rate-workflow.md#example-root-changes-and-thread-replies).
