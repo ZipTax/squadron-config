@@ -45,7 +45,8 @@ Before sending, identify what the person must do, why available evidence or auth
 cannot resolve it, and whether an earlier answer already permits the next action. If the
 answer permits work, perform that work before considering another ask. Waiting for a
 session or CI, missing optional details, and reaching another iteration are not human
-dependencies. Do not repeat an answered question without new evidence invalidating the
+dependencies. A staging deployment the operator reports as pending or scheduled is a
+dependency: keep one ask open for its confirmation. Do not repeat an answered question without new evidence invalidating the
 answer; explain that evidence and the remaining action in the ask.
 Review follow-up alone does not authorize a notification. A ready-for-review ask is allowed
 when completed work needs the operator's review or disposition.

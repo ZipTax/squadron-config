@@ -51,7 +51,10 @@ class ReviewFollowupContract(unittest.TestCase):
                       'confirmation that the fix is deployed to staging', objective)
         self.assertIn("Record the answer's receipt time as the staging deployment cutoff", objective)
         self.assertIn('Do not open another ask for deployment confirmation', objective)
-        self.assertIn('is not a confirmation: clarify or keep waiting', objective)
+        self.assertIn('is not a confirmation. The deployment confirmation remains an unresolved dependency: '
+                      'open one new no-timeout ask for it', objective)
+        self.assertIn('pending or scheduled is a dependency: keep one ask open for its confirmation',
+                      ' '.join((ROOT / 'skills/references/case_slack.md').read_text().split()))
         self.assertNotIn('Verify on staging after deploy', objective)
         self.assertIn('| Verify staging (deployment done) |', (ROOT / 'docs/slack-rate-workflow.md').read_text())
 

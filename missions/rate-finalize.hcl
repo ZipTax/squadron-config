@@ -562,7 +562,9 @@ mission "rate_finalize" {
          - "Merge check": check PR states and apply step 4's completion criteria.
          - "End review": close by operator choice under step 4.
          Free text saying deployment is pending or scheduled (for example "not deployed yet"
-         or "deploy tomorrow 3pm") is not a confirmation: clarify or keep waiting through step 1.
+         or "deploy tomorrow 3pm") is not a confirmation. The deployment confirmation remains
+         an unresolved dependency: open one new no-timeout ask for it (clarifying if needed)
+         so the operator has an Answer control when deployment is done.
 
       # 2. Assess feedback and direct corrections
 
