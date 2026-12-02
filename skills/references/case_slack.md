@@ -118,8 +118,9 @@ omit it when the question is self-contained. Do not paste internal reports or ch
 
 Review asks lead with the action or decision needed. Include only facts that change what
 the operator should do or must know to decide; omit routine successful checks, completed
-stages, and inventories of artifacts or findings. Link the specific work needed for the
-action; the root already holds the full PR list. Keep supporting detail in the linked work.
+stages, and inventories of findings. The initial review ask may include a ready-for-review
+heading and labeled PR list so the operator can open the work. Keep supporting detail
+in the linked work.
 Use the workflow's review instructions for the required follow-up.
 Adapt this to assessed facts; a PR proposes a correction, while test results provide evidence.
 Use clickable `<actual-url|label>` links from the case record or tool results so readers can

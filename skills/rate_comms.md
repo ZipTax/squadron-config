@@ -77,6 +77,7 @@ after deployment, select Verify staging (deployment done)."
 
 Adapt these to assessed facts and use actual links. Include a result or limitation only
 when it materially affects the requested decision. Initial and later asks follow the same
-rule: no completed-work recap, routine check results, or artifact inventory.
+rule: no completed-work recap or routine check results. The initial review ask may include
+a ready-for-review heading and labeled PR list, as shown in the example below.
 
 See the [full example flow and review choices](../docs/slack-rate-workflow.md#example-root-changes-and-thread-replies).

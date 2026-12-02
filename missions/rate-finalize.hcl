@@ -548,8 +548,8 @@ mission "rate_finalize" {
          This is the common return point after steps 2 and 3 and an incomplete merge check.
       3. For initial and later asks, lead with the specific action or decision needed.
          Include only facts that materially affect that decision and links needed to act.
-         Do not enumerate completed stages, routine successful checks, findings, or all
-         case PRs; the root and linked work already hold those details. Include a limitation
+         The initial ask may include a ready-for-review heading and labeled case PR links.
+         Do not recap completed stages, routine successful checks, or findings. Include a limitation
          only when it changes the decision. For example: "Please review <fix-pr-url|the fix>.
          Staging verification is still pending; after deployment, select Verify staging
          (deployment done)." Adapt the request to the actual unresolved action.

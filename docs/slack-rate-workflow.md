@@ -59,15 +59,18 @@ continue corrections and maintain the root status.
 
 ## Example: review prompt
 
-A review prompt states the action needed and only facts that affect that decision.
-For example, when the fix needs review and staging verification remains pending:
+Based on the reported DEV-10528 snapshot, a concise review prompt could read as follows.
+The PR links below are real; this illustrates wording rather than a fresh assessment of the work.
+Use Slack `<url|label>` syntax to produce the same clickable labels in the actual prompt.
 
-> Please review <fix-pr-url|the fix>. Staging verification is still pending; after deployment,
-> select Verify staging (deployment done).
-
-Replace the placeholder with the actual link. The root holds the full PR list; the linked
-work holds detailed findings and test results. Include limitations only when they affect
-the requested decision.
+> **DEV-10528 is ready for review.**
+>
+> - [txc-sqlserver-database fix + cases](https://github.com/FedTax/txc-sqlserver-database/pull/374)
+> - [txc-bruno tests](https://github.com/FedTax/txc-bruno/pull/113)
+> - Lessons: [SQL guidance](https://github.com/FedTax/txc-sqlserver-database/pull/376), [Bruno guidance](https://github.com/FedTax/txc-bruno/pull/114)
+>
+> What should I review or change? Please follow up when the fix is deployed to staging.
+> If applicable, provide any relevant deployment details so I can verify the fix.
 
 The prompt offers four actions, plus free-text feedback:
 
