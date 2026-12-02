@@ -24,9 +24,12 @@ thread posts, and every human-ask field.
 - **Do not paste technical reports into Slack:** SQL/schema details, branch names, commit
   hashes, test-case inventories, or raw logs. Link the relevant work and describe the
   product consequence only at the mission's permitted communication point.
-- **Do not duplicate a human ask's body with a gateway post.** Put the ready-for-review
-  summary in the review ask itself. A separate concise pause-status update is appropriate
-  only when the workflow explicitly requires it; keep it distinct from the ask.
+- **Do not announce answers or waits:** acknowledgements, paraphrases of an operator's
+  answer, and "awaiting confirmation" or pause-status replies do not require attention.
+  Act on the answer without posting a reply.
+- **Do not accompany a human ask with a gateway post.** State the action or decision
+  needed in the ask itself, with only facts that materially affect that decision; it is
+  the single thread notification.
 
 ## 1. Apply the assigned communication point
 
@@ -38,7 +41,16 @@ For an authorized question, state the decision needed and its consequence, then 
 `builtins.human.ask`. The ask supplies the thread message. Follow the workflow's procedure
 for saving the question, waiting for an answer, and continuing work.
 
-Thread messages are only for review follow-up or a question requiring an answer.
+Thread messages require a specific unresolved human action or decision that is needed now.
+Before sending, identify what the person must do, why available evidence or authorized work
+cannot resolve it, and whether an earlier answer already permits the next action. If the
+answer permits work, perform that work before considering another ask. Waiting for a
+session or CI, missing optional details, and reaching another iteration are not human
+dependencies. A staging deployment the operator reports as pending or scheduled is a
+dependency: keep one ask open for its confirmation. Do not repeat an answered question without new evidence invalidating the
+answer; explain that evidence and the remaining action in the ask.
+Review follow-up alone does not authorize a notification. A ready-for-review ask is allowed
+when completed work needs the operator's review or disposition.
 Keep supporting evidence in the linked work; update the root only at its named step.
 During review, keep the root current and include the latest assessed result and next
 decision in the review ask. Do not turn intermediate results into reports.
@@ -104,9 +116,12 @@ rate. Please confirm the intended treatment on <jira-url|the ticket> so the fix 
 Apply the same guidance to every visible human-ask field, including `additional_context`;
 omit it when the question is self-contained. Do not paste internal reports or checkpoints.
 
-The final ready-for-review summary links the relevant PRs, briefly states readiness and
-material limits, and asks for the next decision. Use the workflow's review instructions
-for the required follow-up.
+Review asks lead with the action or decision needed. Include only facts that change what
+the operator should do or must know to decide; omit routine successful checks, completed
+stages, and inventories of findings. The initial review ask may include a ready-for-review
+heading and labeled PR list so the operator can open the work. Keep supporting detail
+in the linked work.
+Use the workflow's review instructions for the required follow-up.
 Adapt this to assessed facts; a PR proposes a correction, while test results provide evidence.
 Use clickable `<actual-url|label>` links from the case record or tool results so readers can
 open the detailed findings and evidence without reproducing them in Slack.

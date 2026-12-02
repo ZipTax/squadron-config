@@ -31,17 +31,32 @@ class ReviewFollowupContract(unittest.TestCase):
         self.assertEqual(recovered['case_state'], 'active')
         self.assertEqual(recovered['slack']['root_message_id'], case['slack']['root_message_id'])
 
-    def test_review_pauses_require_slack_thread_update(self):
+    def test_review_notifications_require_attention_without_duplicate_posts(self):
         objective = blocks(mission('rate_finalize')['task'])['review_followup']['objective']
-        self.assertIn('REQUIRED pause update', objective)
-        self.assertIn('builtins.gateway.post', objective)
+        self.assertNotIn('REQUIRED pause update', objective)
+        self.assertNotIn('builtins.gateway.post', objective)
+        self.assertNotIn('End EVERY iteration', objective)
+        self.assertIn('First execute any accepted request and collect its result', objective)
+        self.assertIn('Apply the rate_comms attention check before every human ask', objective)
         case_slack = (ROOT / 'skills/references/case_slack.md').read_text()
-        self.assertIn('each review or dependency ask: the ask blocks until answered', objective)
-        self.assertIn('every review-followup iteration', objective)
-        self.assertIn('squadron-rates at this communication point', objective)
+        self.assertIn('specific unresolved human action or decision that is needed now', case_slack)
+        self.assertIn('Do not announce answers or waits', case_slack)
+        self.assertIn('Do not accompany a human ask with a gateway post', case_slack)
         self.assertIn('These instructions grant no additional posting permission', case_slack)
         self.assertIn('Do not publish internal coordination reports', case_slack)
-        self.assertIn('review_followup', (ROOT / 'skills/rate_comms.md').read_text())
+
+    def test_verify_staging_choice_is_the_deployment_confirmation(self):
+        objective = ' '.join(blocks(mission('rate_finalize')['task'])['review_followup']['objective'].split())
+        self.assertIn('"Verify staging (deployment done)": selecting this choice IS the operator\'s '
+                      'confirmation that the fix is deployed to staging', objective)
+        self.assertIn("Record the answer's receipt time as the staging deployment cutoff", objective)
+        self.assertIn('Do not open another ask for deployment confirmation', objective)
+        self.assertIn('is not a confirmation. The deployment confirmation remains an unresolved dependency: '
+                      'open one new no-timeout ask for it', objective)
+        self.assertIn('pending or scheduled is a dependency: keep one ask open for its confirmation',
+                      ' '.join((ROOT / 'skills/references/case_slack.md').read_text().split()))
+        self.assertNotIn('Verify on staging after deploy', objective)
+        self.assertIn('| Verify staging (deployment done) |', (ROOT / 'docs/slack-rate-workflow.md').read_text())
 
     def test_bruno_examples_validate_and_production_is_rejected(self):
         schema = json.loads((ROOT / 'devin-playbooks/schemas/bruno-regression.json').read_text())

@@ -505,8 +505,8 @@ mission "rate_finalize" {
       Load rate_comms at task start so its restrictions govern every communication decision.
 
       - Sections 1–3: keep the root's Cause, Status, and PR links current as review work changes.
-      - Section 1: required review update and human ask, including the latest assessed results.
-      - Sections 2–3: a screened human dependency via blocked_run, with the review pause notification.
+      - Section 1: one human ask when review or disposition needs operator attention.
+      - Sections 2–3: one human ask for a screened dependency via blocked_run.
       - Section 4: closed root status only after a closure condition is met.
 
       Keep ${inputs.issue} available for feedback until its PRs merge or the operator ends
@@ -522,41 +522,50 @@ mission "rate_finalize" {
       Follow rate_case for executable follow-ups: ask_agent can clarify prior results but
       cannot send corrections, publish an update, or open the operator wait.
 
-      REQUIRED pause update: every review-followup iteration and every pause for operator
-      input needs a concise thread update followed by a builtins.human.ask without
-      timeout_seconds. Post the update through builtins.gateway.post immediately before
-      each review or dependency ask: the ask blocks until answered, so posting afterward
-      would leave the operator without the update while waiting. State the result or pause
-      reason and what is awaited; keep the choices in the ask and do not duplicate its body.
+      Apply the rate_comms attention check before every human ask. Do not post a separate
+      pause update, acknowledgement, or paraphrase of the operator's answer. The ask itself
+      carries the result or blocker and the action needed. An answered request must be acted
+      on before another ask: continue authorized work and follow running sessions or CI.
+      Missing optional details do not justify reopening an answered decision; use the
+      workflow's documented fallback. Ask again only for a screened unresolved dependency
+      or review of completed work. Keep this task active while performing that work.
       Use rate_comms to reuse the case conversation; if none exists, establish the root in
-      squadron-rates at this communication point before the update and ask.
-      Example: "Staging verification passed; ready for your review or merge confirmation."
-      Keep this task open on the ask, then act on the answer and repeat until section 4 closes review.
+      squadron-rates at this communication point before the ask.
+      Keep this task open on the ask, then act on the answer until section 4 closes review.
 
       # 1. Collect current work and wait
 
       1. Collect current PR states, heads, and session results through delegated_session,
          including lessons PRs. On resume, reconcile the saved pending action before
          resending work. Check step 4's completion criteria before assigning more work.
-      2. If the case remains open, save next entry rate_finalize/review_followup and use
+      2. First execute any accepted request and collect its result; do not return to a wait
+         while that work can continue. If completed work needs review or a screened
+         dependency needs an answer, save next entry rate_finalize/review_followup and use
          rate_comms to refresh the root's accepted Cause and PR links, with status
-         ":eyes: Awaiting review". End EVERY iteration with
-         a delegated builtins.human.ask without timeout_seconds. Wait for the answer through
-         the task agent so the operator can direct the next correction, confirm staging
-         deployment, or finish review. Post the required pause update before each ask.
+         ":eyes: Awaiting review". Use one delegated builtins.human.ask without timeout_seconds.
+         Wait for the answer through the task agent so the operator can direct the next
+         correction, confirm staging deployment, or finish review. Do not send a separate thread update.
          This is the common return point after steps 2 and 3 and an incomplete merge check.
-      3. For the initial ask, summarize readiness with labeled PR links, the accepted A/B
-         outcome, Bruno's results before staging deployment, and material limits or open
-         decisions. Ask "What should I review or change? Please follow up when the fix is
-         deployed to staging. If applicable, provide any relevant deployment details so I
-         can verify the fix. Let me know when the PRs are merged."
-         For later asks, briefly address the operator's last request and ask "What's next?"
+      3. For initial and later asks, lead with the specific action or decision needed.
+         Include only facts that materially affect that decision and links needed to act.
+         The initial ask may include a ready-for-review heading and labeled case PR links.
+         Do not recap completed stages, routine successful checks, or findings. Include a limitation
+         only when it changes the decision. For example: "Please review <fix-pr-url|the fix>.
+         Staging verification is still pending; after deployment, select Verify staging
+         (deployment done)." Adapt the request to the actual unresolved action.
          Use rate_comms for wording and links, including additional_context.
-         Offer the same actions with free text for detailed feedback:
+         Offer these exact choice labels with free text for detailed feedback:
          - "Re-audit": assess current work and direct corrections through step 2.
-         - "Verify staging (deployment done)": verify the confirmed staging deployment in step 3.
+         - "Verify staging (deployment done)": selecting this choice IS the operator's
+           confirmation that the fix is deployed to staging. Record the answer's receipt
+           time as the staging deployment cutoff and start step 3 immediately. Do not open
+           another ask for deployment confirmation, time, or details.
          - "Merge check": check PR states and apply step 4's completion criteria.
          - "End review": close by operator choice under step 4.
+         Free text saying deployment is pending or scheduled (for example "not deployed yet"
+         or "deploy tomorrow 3pm") is not a confirmation. The deployment confirmation remains
+         an unresolved dependency: open one new no-timeout ask for it (clarifying if needed)
+         so the operator has an Answer control when deployment is done.
 
       # 2. Assess feedback and direct corrections
 
@@ -594,7 +603,8 @@ mission "rate_finalize" {
          Verification starting is routine progress, so it needs no thread announcement.
       2. Send the verification request to the existing Bruno session. Include the saved
          attempt link from before staging deployment and a cutoff: the reported staging
-         deployment time, or the confirmation's receipt time. These are execution details
+         deployment time, or the confirmation's receipt time (for the "Verify staging
+         (deployment done)" choice, the answer's receipt time). These are execution details
          for Devin, not Slack message content. The operator deploys the fix manually;
          staging deployment does not change the Bruno PR head.
          Follow the bruno-regression playbook: reuse an API Tests attempt on the current
@@ -622,8 +632,8 @@ mission "rate_finalize" {
          and a labeled result link in that ask, for example: "Staging verification passed:
          the affected orders now retain the expected city tax, and regression checks passed.
          <attempt-url|Verification results>. What should I review or change next?"
-         Adapt the summary to observed results. Keep the root current and apply rate_comms's
-         required review pause update; put the result summary in the ask, not another report.
+         Adapt the summary to observed results. Keep the root current; put the result
+         summary in the actionable review ask, not another report.
          Keep this task open on the ask so the operator can request corrections or end review.
 
       # 4. Finish or recover

@@ -12,7 +12,8 @@
    an explicit request.
 
 Investigation results are posted in product language on the ticket. The Slack message is
-updated for progress. Thread posts are limited to questions and review follow-up, including staging-deployment verification.
+updated for progress. Thread notifications are limited to actions or decisions that need your attention.
+Squadron acts on your answers without acknowledgement or pause-status posts.
 Bruno tests the fix in the staging environment only. CI runs the tests automatically:
 should-change tests fail before deployment and pass afterward; guardrails pass throughout.
 
@@ -44,17 +45,16 @@ show Slack link syntax so labels become clickable rather than plain PR numbers.
 | Bruno PR ready; pre-deployment CI assessed | Add `<bruno-pr-url\|txc-bruno tests>` to PRs | None |
 | Lessons work starts | Status: :memo: Recording lessons | None |
 | Lessons PR ready | Add `<lessons-pr-url\|squadron-config lessons>` to PRs | None |
-| Review opens | Status: :eyes: Awaiting review | Short pause-status update (what review awaits), then the review prompt for feedback, including: "Please follow up when the fix is deployed to staging. If applicable, provide any relevant deployment details so I can verify the fix." |
+| Review opens | Status: :eyes: Awaiting review | One review prompt for feedback, including: "Please follow up when the fix is deployed to staging. If applicable, provide any relevant deployment details so I can verify the fix." |
 | Operator confirms staging deployment | Status: :test_tube: Verifying in staging | None; the existing Bruno session reuses a post-deployment attempt or reruns the PR's API Tests check at the same head |
-| Post-deployment CI assessed | Status: :eyes: Awaiting review | Short pause-status update with the assessed outcome and what is awaited, e.g. ":warning: Staging verification paused - observed 13.5%, expected 8%; awaiting proc deploy", then the next review ask |
+| Post-deployment CI assessed | Status: :eyes: Awaiting review | One ask with the assessed outcome and the review decision or blocking action needed |
 
 Each PR entry on the root is only a labeled link. Routine progress and expected results
 update the root; detailed findings, implementation, and evidence stay in Jira, PRs, and CI.
 
 If a question blocks work, change the root to `:question: Blocked on question` and use the
-human-ask tool. During review follow-up, every ask or pause also gets a short pause-status
-thread update posted just before the ask. After accepting the answer, restore the work status without a separate
-resolution post. Unexpected results are posted only when they block progress; otherwise
+human-ask tool as the single notification. After accepting the answer, resume work and
+restore the work status without a separate reply. Unexpected results are posted only when they block progress; otherwise
 continue corrections and maintain the root status.
 
 ## Example: review prompt
@@ -69,13 +69,6 @@ Use Slack `<url|label>` syntax to produce the same clickable labels in the actua
 > - [txc-bruno tests](https://github.com/FedTax/txc-bruno/pull/113)
 > - Lessons: [SQL guidance](https://github.com/FedTax/txc-sqlserver-database/pull/376), [Bruno guidance](https://github.com/FedTax/txc-bruno/pull/114)
 >
-> A/B checks support the correction with no unexpected regressions in the covered cases.
-> Before staging deployment, Bruno reproduces the issue and checks for unchanged behavior pass.
-> LA/KS/SD still lack usable staging coverage.
->
-> Product decisions remain on TN treatment and the holiday period, NC merchant status,
-> and AZ/IL local-tax scope; the ticket has the details.
->
 > What should I review or change? Please follow up when the fix is deployed to staging.
 > If applicable, provide any relevant deployment details so I can verify the fix.
 
@@ -84,7 +77,7 @@ The prompt offers four actions, plus free-text feedback:
 | Action | What Squadron does |
 | --- | --- |
 | Re-audit | Assess current work, including direct Devin changes, and direct corrections to the existing owners. |
-| Verify staging (deployment done) | Reuse or rerun the Bruno PR check against the manually deployed fix. |
+| Verify staging (deployment done) | Treat the click as confirmation that the fix is deployed to staging, then reuse or rerun the Bruno PR check against it without asking again. |
 | Merge check | Check every case PR; close if all are merged, otherwise ask what to do about remaining PRs. |
 | End review | Close by your choice, retaining any remaining work. |
 
@@ -93,9 +86,9 @@ The prompt offers four actions, plus free-text feedback:
 
 The review prompt keeps Squadron available for feedback after the initial audit. If you
 message a Devin session directly, ask Squadron to re-audit so it can collect that session's
-latest work and reassess the change. Each round that leaves the case open ends with a
-"what's next?" question, so you can direct another iteration or confirm staging deployment
-without starting a new mission.
+latest work and reassess the change. Squadron completes the requested work before asking
+for another decision. A review prompt appears when the completed work needs your review
+or a blocker requires your action; running sessions and CI do not require another answer.
 Use its Answer control; ordinary Slack replies are conversation, not answers to Squadron.
 
 "Awaiting review" means the work is ready for your feedback. It does not mean the changes
