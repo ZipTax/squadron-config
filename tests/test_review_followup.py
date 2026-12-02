@@ -43,6 +43,16 @@ class ReviewFollowupContract(unittest.TestCase):
         self.assertIn('Do not publish internal coordination reports', case_slack)
         self.assertIn('review_followup', (ROOT / 'skills/rate_comms.md').read_text())
 
+    def test_verify_staging_choice_is_the_deployment_confirmation(self):
+        objective = ' '.join(blocks(mission('rate_finalize')['task'])['review_followup']['objective'].split())
+        self.assertIn('"Verify on staging after deploy": selecting this choice IS the operator\'s '
+                      'confirmation that the fix is deployed to staging', objective)
+        self.assertIn("Record the answer's receipt time as the staging deployment cutoff", objective)
+        self.assertIn('Do not open another ask for deployment confirmation', objective)
+        self.assertIn('is not a confirmation: clarify or keep waiting', objective)
+        self.assertNotIn('Verify staging (deployment done)', objective)
+        self.assertIn('| Verify on staging after deploy |', (ROOT / 'docs/slack-rate-workflow.md').read_text())
+
     def test_bruno_examples_validate_and_production_is_rejected(self):
         schema = json.loads((ROOT / 'devin-playbooks/schemas/bruno-regression.json').read_text())
         Draft202012Validator.check_schema(schema)

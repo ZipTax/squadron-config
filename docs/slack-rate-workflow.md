@@ -84,7 +84,7 @@ The prompt offers four actions, plus free-text feedback:
 | Action | What Squadron does |
 | --- | --- |
 | Re-audit | Assess current work, including direct Devin changes, and direct corrections to the existing owners. |
-| Verify staging (deployment done) | Reuse or rerun the Bruno PR check against the manually deployed fix. |
+| Verify on staging after deploy | Treat the click as confirmation that the fix is deployed to staging, then reuse or rerun the Bruno PR check against it without asking again. |
 | Merge check | Check every case PR; close if all are merged, otherwise ask what to do about remaining PRs. |
 | End review | Close by your choice, retaining any remaining work. |
 

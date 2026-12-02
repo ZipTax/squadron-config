@@ -498,6 +498,9 @@ mission "rate_finalize" {
   }
 
   task "review_followup" {
+    # The "Verify on staging after deploy" choice is itself the deployment confirmation
+    # (DEV-10138 operator feedback); it must go straight to staging verification without
+    # a second confirmation ask.
     objective = <<-EOT
       Slack communication is permitted only at the points below. No other posts, edits,
       or human asks. Carry the applicable permission into every call_agent assignment;
@@ -552,11 +555,16 @@ mission "rate_finalize" {
          can verify the fix. Let me know when the PRs are merged."
          For later asks, briefly address the operator's last request and ask "What's next?"
          Use rate_comms for wording and links, including additional_context.
-         Offer the same actions with free text for detailed feedback:
+         Offer these exact choice labels with free text for detailed feedback:
          - "Re-audit": assess current work and direct corrections through step 2.
-         - "Verify staging (deployment done)": verify the confirmed staging deployment in step 3.
+         - "Verify on staging after deploy": selecting this choice IS the operator's
+           confirmation that the fix is deployed to staging. Record the answer's receipt
+           time as the staging deployment cutoff and start step 3 immediately. Do not open
+           another ask for deployment confirmation, time, or details.
          - "Merge check": check PR states and apply step 4's completion criteria.
          - "End review": close by operator choice under step 4.
+         Free text saying deployment is pending or scheduled (for example "not deployed yet"
+         or "deploy tomorrow 3pm") is not a confirmation: clarify or keep waiting through step 1.
 
       # 2. Assess feedback and direct corrections
 
@@ -594,7 +602,8 @@ mission "rate_finalize" {
          Verification starting is routine progress, so it needs no thread announcement.
       2. Send the verification request to the existing Bruno session. Include the saved
          attempt link from before staging deployment and a cutoff: the reported staging
-         deployment time, or the confirmation's receipt time. These are execution details
+         deployment time, or the confirmation's receipt time (for the "Verify on staging after
+         deploy" choice, the answer's receipt time). These are execution details
          for Devin, not Slack message content. The operator deploys the fix manually;
          staging deployment does not change the Bruno PR head.
          Follow the bruno-regression playbook: reuse an API Tests attempt on the current
