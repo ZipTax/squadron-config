@@ -27,9 +27,9 @@ and CI already contain the detail, so an opened PR or expected test result needs
 | A/B cases and audit | `:test_tube: Testing`, then `:microscope: Auditing` | None |
 | Bruno tests authored and pre-staging results assessed | `:writing_hand: Authoring Bruno tests`; add the tests PR link | None |
 | Lessons recorded | `:memo: Recording lessons`; add any lessons PR links | None |
-| Review or staging verification assessed | Keep root current for the next decision | Review pause update, then ask |
+| Review or staging verification assessed | Keep root current for the next decision | One ask if review or a decision needs attention |
 | Operator confirms staging deployment | `:test_tube: Verifying in staging` | None; perform verification |
-| Human answer needed | `:question: Blocked on question` | Human ask; also a pause update during review |
+| Human answer needed | `:question: Blocked on question` | One screened human ask |
 
 Use the task's status at each step. These examples do not authorize updates during entry
 or discovery beyond the task's explicit permission. An empty PR list has no heading.
@@ -46,15 +46,18 @@ when applying `blocked_run` to a screened human dependency. Product questions go
 operator to follow up when answers are available. Mechanical questions go through the
 human-ask tool. Restore the root status when the answer permits work to continue.
 
-During `review_followup`, every iteration that leaves review open ends with:
+During `review_followup`, act on the accepted answer and collect the result before
+considering another ask. Keep the task active while sessions or CI are running. A new
+iteration, an acknowledgement, or missing optional deployment details does not require
+operator attention. Use the documented fallback for optional details.
+
+When completed work needs review or a screened dependency requires a human action:
 
 1. Update the root with the latest accepted Cause, status, and PR links.
-2. Post a concise pause-status reply stating the assessed result or blocker and what is
-   awaited. Example: "Staging verification passed; awaiting your review or merge confirmation."
-3. Immediately call `builtins.human.ask` without `timeout_seconds`, with the next decision
-   and choices. The ask blocks, so posting afterward would leave the thread silent while
-   waiting. Keep the task open, act on the answer, reassess, and repeat until the mission's
-   closure criteria are met. Do not duplicate the ask body in the pause update.
+2. Call `builtins.human.ask` without `timeout_seconds`, with the assessed result or blocker
+   and the specific next decision. This is the only thread notification; do not post a
+   separate pause update. Keep the task open, act on the answer, and reassess. Do not
+   repeat an answered question unless new evidence invalidates the answer.
 
 Expected pre-staging failures explain the baseline; they do not verify the deployed fix.
 After confirmation of manual staging deployment, assess fresh Bruno results before the

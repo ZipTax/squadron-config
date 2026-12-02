@@ -6,8 +6,8 @@ question, context, and next entry in `human_wait`. Use its communication skill t
 the blocked status and compose the ask at the permitted point.
 
 Apply this procedure at the mission's named human-dependency point. It does not authorize
-communication during discovery or other steps. Include the short pre-ask notification only
-where the mission explicitly requires it, before the ask because the ask blocks until answered.
+communication during discovery or other steps. The human ask is the only thread
+notification for the dependency; do not precede it with a pause-status post.
 
 ## Keep the task waiting for the answer
 
@@ -18,7 +18,9 @@ Posting to Slack or saving `human_wait` or a checkpoint does not satisfy that wa
 register a resume trigger.
 
 After an answer, reassess it with the owning Devin session and continue the current task.
-If a necessary decision remains unresolved, ask again within this task. Return an
+If a necessary decision remains unresolved, screen only the remaining gap before asking
+again within this task. Do not ask for the same answer or optional details when the
+accepted answer already permits work. Return an
 unresolved outcome only after the ask is cancelled, reports no human available, or fails
 with an observed tool error; save the next entry and follow the channel-specific fallback
 below. Claim a bridge registration only after its tool confirms acceptance.
