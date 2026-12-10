@@ -723,7 +723,7 @@ mission "rate_fix" {
       from audit.confirmed_findings (context.audit_findings on resume). If absent, recover
       the decision from the audit evidence before briefing Bruno; missing scope is not an
       accepted full-suite decision.
-      Assign author-bruno-tests and review-bruno-ci from the Bruno repository through
+      Ask Devin to author the regressions and review automatic staging CI following
       !bruno-regression. Supply the established scenario expectations and deployment
       state for review. CI runs the tests in staging; authoring does not independently
       execute API requests.

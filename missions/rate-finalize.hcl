@@ -607,8 +607,8 @@ mission "rate_finalize" {
          (deployment done)" choice, the answer's receipt time). These are execution details
          for Devin, not Slack message content. The operator deploys the fix manually;
          staging deployment does not change the Bruno PR head.
-         Assign run-bruno-tests and review-bruno-ci from the Bruno repository through
-         the bruno-regression playbook. Reuse an API Tests attempt on the current
+         Ask the session to run the tests and review the results following the
+         bruno-regression playbook. Reuse an API Tests attempt on the current
          PR head that started after that cutoff, or rerun all jobs of the latest pull_request
          API Tests run at that head so results appear in the PR checks. Start at most one
          attempt. Do not use workflow_dispatch or push a commit to trigger verification.
