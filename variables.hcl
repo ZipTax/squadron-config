@@ -75,3 +75,9 @@ variable "slack_app_token" {
 }
 
 variable "default_slack_channel_id" {}
+
+variable "atlassian_token" {
+  # API key of the Squadron Atlassian service account, sent as a Bearer header
+  # to the Atlassian MCP server. See docs/atlassian-mcp-login.md.
+  secret = true
+}

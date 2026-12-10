@@ -83,6 +83,7 @@ Declares secret variables required by plugins and integrations. All are marked `
 | `github_token`      | GitHub personal access token for API operations |
 | `linear_token`      | Linear project management API token          |
 | `devin_org_id`      | Devin organization identifier                |
+| `atlassian_token`   | API key of the Squadron Atlassian service account ([details](docs/atlassian-mcp-login.md)) |
 
 Set variables using the Squadron CLI:
 
@@ -92,6 +93,7 @@ squadron vars set devin_api_key <value>
 squadron vars set github_token <value>
 squadron vars set linear_token <value>
 squadron vars set devin_org_id <value>
+squadron vars set atlassian_token <value>
 ```
 
 ### Models (`models.hcl`)
