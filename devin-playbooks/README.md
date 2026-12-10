@@ -137,8 +137,13 @@ remedies and optional production observations, separates harness retrieval from 
 and routes production-tool gaps through prod-sql-insights. Merge [SQL PR #240](https://github.com/FedTax/txc-sqlserver-database/pull/240) before
 publishing these mirrors so Devin can resolve `author-tax-migration` in its checkout.
 
-The Bruno playbook retains its authoring procedure until a dedicated repository skill exists;
-extracting it is not a rollout requirement. Databricks integration is a separate follow-up.
+The Bruno playbook delegates procedures to `txc-bruno`'s `author-bruno-tests`,
+`run-bruno-tests`, and `review-bruno-ci` skills. Merge
+[Bruno PR #168](https://github.com/FedTax/txc-bruno/pull/168) before
+publishing this mirror and activating the dependent mission changes. Update the
+Devin `!bruno-regression` playbook from the mirror; editing this repository does
+not update its live UI text. The existing schema is unchanged.
+Databricks integration is a separate follow-up.
 
 Review a change by checking lane paths, authority sources, allowed side effects, human-wait
 behavior, and schema fields against the named upstream skills. Preserve the separate WAI check
