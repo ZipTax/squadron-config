@@ -10,11 +10,14 @@
 # wording one are skills in the acting repo, and an orchestrator that drafts a
 # body drafts what it holds, which is a status report for us.
 #
-# OAuth 2.1, no token in this file. Authorize once per box — see
-# docs/atlassian-mcp-login.md for the flow and for which account to approve as.
-# Note the bootstrap there: until the login lands, no command can load a config
-# that names a tool on this server, `squadron mcp` included, so the first login
-# has to be run against this directory alone.
+# Squadron acts as the Squadron Atlassian service account, through an API key
+# held in `vars.atlassian_token`. There is no OAuth login to lapse. API-key auth
+# needs the v2 endpoint. If the key is missing or revoked, the server lists no
+# tools and no config that names one of them will load. See
+# docs/atlassian-mcp-login.md for the account, the key's scopes and renewal.
 mcp "atlassian" {
-  url = "https://mcp.atlassian.com/v1/mcp"
+  url = "https://mcp.atlassian.com/v2/mcp"
+  headers = {
+    Authorization = "Bearer ${vars.atlassian_token}"
+  }
 }

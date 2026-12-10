@@ -3,8 +3,8 @@
 These documents explain configuration and workflow concerns that are useful to maintainers but are
 not part of Squadron's general repository overview.
 
-- [Atlassian MCP login](atlassian-mcp-login.md) explains how to authorize the Atlassian integration
-  used by agents that read or update Jira.
+- [Atlassian MCP access](atlassian-mcp-login.md) explains the service account and API key used
+  by agents that read or update Jira.
 - [Slack rate workflow](slack-rate-workflow.md) covers progress updates, operator questions,
   Jira answers, and review follow-up.
 - [Slack setup](slack-setup.md) covers credentials, mission starts, and channel selection.

@@ -1,95 +1,63 @@
-# Authorizing the Atlassian MCP
+# Atlassian MCP access
 
 `mcp/atlassian.hcl` connects Squadron to Atlassian's hosted MCP server, which is how any agent here
-reads or writes Jira. Once a box is authorized, the server's tools are available to whatever agent
-is granted them — the login below is a property of the box, not of any one mission.
+reads or writes Jira. The server's tools are available to whatever agent is granted them, so the
+access below is a property of the box, not of any one mission.
 
-The server uses OAuth 2.1, so there is no token in the config and nothing to check into the repo.
-It has to be authorized once per Squadron box.
+Squadron authenticates with an API key, sent as `Authorization: Bearer ${vars.atlassian_token}`
+to `https://mcp.atlassian.com/v2/mcp`. API-key auth works only on the v2 endpoint. The key lives
+in Squadron's vault as the secret variable `atlassian_token`, so nothing secret is in the repo.
 
-## Which account to approve as
+## The account
 
-Whichever Atlassian account approves the flow is the identity Squadron acts as, on every mission
-that uses this server. Approve as a dedicated automation account, not a person's, which would tie
-the orchestrator's access to that person's employment and licence. Give it a Jira licence and the
-permissions the missions that use it need — reading issues takes **browse** on the project, and
-anything granted beyond that is available to any agent holding a write tool.
+The key belongs to the **Squadron** service account in Atlassian Administration (Directory →
+Service accounts). Whatever that account can do, any agent holding a write tool can do, so it is
+a dedicated account rather than a person's or Devin's. Devin sessions reach Jira through their own
+integrations and are permissioned separately.
 
-This account is not the one Devin sessions use. They reach Jira through Devin's own Atlassian
-integration and are permissioned separately.
+- App role: Jira **User**.
+- Group: `jira-software-users-taxcloud`, which gives it browse and edit on DEV.
+- Key: `squadron-atlassian-mcp`, expiring **2027-12-10**. Scopes:
+  - `read:jira:agent-interface` for `getJiraIssue`
+  - `write:jira:agent-interface` for `editJiraIssue`
+  - `read:jira-work`
+  - `read:me` and `read:account`, which the server needs to identify the account and its sites
 
-## The login is a chicken and egg, so point it at `mcp/` alone
+Granting an agent a tool that needs a scope the key lacks fails at call time, not at load. Check
+the scope list above before naming a new tool in `agents.hcl`.
 
-Squadron resolves a named tool — `mcp.atlassian.getJiraIssue`, and whatever else an agent is given
-later — by asking the server for its tool list, so until the server is authorized the config cannot
-load. `squadron verify` says so plainly:
+Tools on v2 are not bound to a site, so every Jira call passes `cloudId`. Missions take it from
+`vars.jira_cloud_id`.
+
+## A missing key stops the config loading
+
+Squadron resolves a named tool, such as `mcp.atlassian.getJiraIssue`, by asking the server for its
+tool list. Without a working key the server lists nothing, so neither `squadron verify` nor a save
+in Command Center can load the config:
 
 ```
-Error: agent 'session_scout' tools: agents.hcl: Unsupported attribute; This object does not
-have an attribute named "getJiraIssue".
+Error: agent 'taxcloud_support_engineer' tools: agents.hcl:75,18-31: Unsupported attribute;
+This object does not have an attribute named "getJiraIssue".
 ```
 
-The `mcp` commands hit the same wall less plainly. They load the whole config to find the `mcp`
-blocks, so on an unauthorized box they report every server as absent — including linear, which has
-nothing to do with it:
+From inside a running mission the same failure is a refused Jira call. A stage should treat that
+as something it could not see, not as an empty answer.
 
-```
-$ squadron mcp status
-No mcp servers configured.
-$ squadron mcp login atlassian
-Error: mcp "atlassian": not found in config
-```
+The fix is a working key in `atlassian_token`. A config that does not load cannot be saved from
+Command Center either, so set the value before saving anything else:
 
-That is not a missing block. Point the command at the directory holding the `mcp` blocks and
-nothing else, and it loads them without ever reaching `agents.hcl`. Pass `--squadron-home`
-explicitly, because `-c` moves the vault's default location and a token written to `mcp/.squadron`
-is one the running Squadron will never read:
+- On the box: `squadron vars set atlassian_token <key>`.
+- From Command Center: the pencil on the `atlassian_token` row of the Variables page.
 
-```bash
-squadron mcp login atlassian -c mcp --squadron-home /root/squadron/config/.squadron
-```
+## Replacing the key
 
-Once the token is in the vault, the config loads and plain `squadron mcp status` works again.
+Before 2027-12-10, or as soon as the key may have leaked:
 
-## The login
-
-The box is headless and the OAuth redirect lands on a loopback port there, so the browser part
-happens on your Mac over a forwarded port. The port is chosen per run, not fixed, so read it out of
-the printed url rather than guessing:
-
-```bash
-ssh <squadron-box>
-squadron mcp login atlassian -c mcp --squadron-home /root/squadron/config/.squadron
-#   ... redirect_uri=http%3A%2F%2F127.0.0.1%3A38753%2Fcallback ...   <- 38753 here
-```
-
-Leave that running, and from a second local terminal forward the port it printed:
-
-```bash
-ssh -L 38753:localhost:38753 <squadron-box>
-```
-
-Then open the printed url in your browser, approve as the automation account, and the redirect
-completes over the forwarded port. Confirm with:
-
-```bash
-squadron mcp status     # atlassian -> connected, with an expiry
-```
-
-The shortcut that avoids all of this — `mcp.atlassian.all` — resolves without a connection, but it
-hands the agent every write tool on the server, including comment-posting, which is exactly what a
-read-only stage must not be able to do. Name the tools and do the login.
-
-## Renewal
-
-The access token refreshes itself while the server is in use. The refresh token does not live
-forever, and Atlassian's lapse after a period of disuse (on the order of months), so a long quiet
-spell means logging in again — the same command, and without the `-c mcp` dance, since a config
-that has been authorized once still loads.
-
-`squadron mcp status` reporting `no token` or `expired` for `atlassian` is the signal. From inside a
-mission it looks like a refused Jira call, which a stage should treat as something it could not see
-rather than something that is not there — a refusal is not an empty answer.
+1. In Atlassian Administration, open the Squadron service account and create a new API token
+   with the scopes above.
+2. Put it in `atlassian_token` (either route above). Setting a variable reloads the config.
+3. Check that the Tools page shows `atlassian` on `/v2/mcp` with its tools listed.
+4. Revoke the old token on the service account.
 
 ## The Devin Sessions field
 
