@@ -182,7 +182,11 @@ interpretation because the available queries and their limits depend on what is 
 Report unavailable skills, tools, or unresolved data gaps explicitly; replica results must
 retain their freshness and completeness limits rather than being presented as live SQL Server data.
 
-To inspect configured rows in the dated snapshot (not just the schema), query read-only staging with ratebench's `cmd/sqlprobe` — `FedTax/ratebench` is available and the `RATEBENCH_DB_*` connection env vars are loaded. `PROBE_DB` declares the scope, so the query itself is two-part.
+The SQL snapshot is stale and unmaintained; use it only to inspect fixture prerequisites
+and controlled test behavior, not as empirical evidence of production configuration.
+For those test-environment checks, query with ratebench's `cmd/sqlprobe` —
+`FedTax/ratebench` is available and the `RATEBENCH_DB_*` connection env vars are loaded.
+`PROBE_DB` declares the scope, so the query itself is two-part.
 
 ```bash
 PROBE_DB=FedTax-20260521 go run ./cmd/sqlprobe \
@@ -307,7 +311,7 @@ On an incremental re-run of this playbook against the same ticket, post one shor
 - **Ask questions** via a non-blocking message only after trying to answer them yourself from the ticket, code, and every configured tool, and say what you tried; keep investigating in parallel.
 - **Logic drift is the #1 non-SSUTA bug source** — always check both the cart SP and Reports function for consistency when touching non-SSUTA states.
 - **Read code and structure from prod schema files** — proc/function bodies, table definitions, and column names come from `output/schema/fedtax-prod/` and `output/schema/reports-prod/`, never by querying.
-    - For configured data (rates, exemptions, overrides), follow Step 2E: use `prod-sql-insights` for production evidence, or ratebench's `cmd/sqlprobe` for the dated staging snapshot.
+    - For configured data (rates, exemptions, overrides), follow Step 2E: use `prod-sql-insights` for empirical production evidence. Use `cmd/sqlprobe` only for fixture and A/B test-environment checks.
 - If the fix requires no code changes (e.g., it's a data-only issue that needs a manual DB update), still open a PR containing the script someone will run — `USE [<database>]; GO` header, two-part `[dbo].[Object]` names, one database per script — and link it from the ticket. Never paste SQL into a Jira comment.
 - **The PR carries the depth, the ticket carries the direction.** Root cause reasoning, verification queries, scope analysis, and risk notes go in the PR description where engineering reads them. Resist the urge to duplicate any of it on the ticket.
 - You may receive subsequent requests to run this playbook on a Jira ticket where this playbook was already run. In that case, treat the update as incremental. Make incremental comments, use the original branch and use the existing PR if it has not been merged.

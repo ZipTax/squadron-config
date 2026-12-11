@@ -22,18 +22,20 @@ gate — do not treat an unmapped label as a pass:
 | Repo label | Basis here |
 |---|---|
 | code fact (read out of a proc/function under `output/schema`) | `traced` |
-| dated snapshot fact (a query against `FedTax-<yyyymmdd>` / `Reports-<yyyymmdd>`) | `measured`, for behavior **in that dated copy** — see `txc_staging_access` |
+| test-database observation (a query against `FedTax-<yyyymmdd>` / `Reports-<yyyymmdd>`) | `measured` for fixture state or controlled test behavior only; not empirical evidence of production behavior — see `txc_staging_access` |
 | current-production fact | `measured` |
 | stated authority — a DOR rate table or bulletin, or a tax SME's ruling on the ticket | `traced`, for what is *correct*, never for what the system *does*. An SME who knows the treatment need not cite it for this to hold |
 | ticket-provided expectation | `hedge` for correctness until applicable state material or an SME establishes it; use it as the reported target without asking the reporter to repeat it |
 | inference | `inferred` |
 | unknown | `hedge` |
 
-A dated snapshot fact cannot carry a claim about *current* production configuration; that is
-the one mapping sessions routinely overreach on. The opposite overreach is as common: treating
-"production might have moved" as a failed gate. It is not. The mechanism measured in the dated
-copy is the load-bearing claim and it passes; the production state is an unknown with a named
-query, confirmed at fix review. See `txc_staging_access`.
+The SQL snapshot databases are stale and unmaintained. Use production observations
+for empirical claims about actual configuration, transactions, and behavior. Code
+traces explain the mechanism; controlled A/B captures establish the tested change's
+effect under stated inputs and fixtures. Neither a snapshot row nor a reproduction
+in that environment establishes that production has those conditions. A missing
+production fact remains an evidence gap, not a snapshot-backed terminal finding.
+See `txc_staging_access` and `txc_production_evidence`.
 
 Hedge language to catch in your own output and in a session's report: *presumably, should
 be, expected to, likely uses the same, indirect evidence is strong, no access so I assumed,

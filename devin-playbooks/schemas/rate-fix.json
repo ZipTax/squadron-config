@@ -74,7 +74,7 @@
               },
               "reasoning": {
                 "type": "string",
-                "description": "Selection under investigate-tax-behavior: identify an explicit correction-date decision or explain the inferred onset, with any unresolved conflict."
+                "description": "Selection under assess-legacy-rate-remedy: use the current assessment date unless a different correction period is explicitly requested. State the scope and supporting reasoning, with any unresolved conflict."
               },
               "evidence": {
                 "type": "array",

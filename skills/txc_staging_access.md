@@ -8,27 +8,30 @@ fix session through its playbook; Squadron does not need a production connection
 
 ## Work with Devin
 
-Ensure the Devin session uses
-`write-taxcloud-sql-query` and `query-staging-snapshot` in the SQL repository. Do not put
+For empirical evidence about production, use `prod-sql-insights` in `txc-databricks`.
+For A/B fixture and test-environment checks, use `write-taxcloud-sql-query` and
+`query-staging-snapshot` in the SQL repository. Do not put
 credentials, connection settings, SQL templates, or copied query procedures in its brief.
 
 For case data gaps, ask the Devin session authoring cases to use ratevariant-case-data
 and find an eligible situation or explain the coverage limit. Let Devin select substitute
 merchants and investigate fixture requirements. A substitute must not be presented as the reported production transaction.
 
-Ratevariant tests run against the dated staging snapshot. Production observations can inform a diagnosis
-or fix, but they do not establish that the snapshot contains the records a test needs.
+Ratevariant tests run against a stale, unmaintained SQL snapshot. Ground realistic
+fixtures in production evidence, then check which prerequisites the test environment
+lacks. Production observations do not establish that the test database contains those rows.
 
 ## Interpret the evidence
 
-The dated FedTax/Reports snapshot proves facts about that copy. Its date alone does not
-invalidate a measured mechanism, but neither matching nor missing rows establish today's
-production configuration. Preserve a bounded production verification request when current
-rows matter; if the finding itself cannot be supported, retain the evidence gap.
+Production is the empirical source for actual configuration and transaction behavior;
+record it in `production_evidence` with the governed source's freshness and completeness
+limits. The stale FedTax/Reports copies support fixture inspection and controlled A/B
+execution, not findings about real production conditions. Preserve the tested inputs
+and fixture assumptions with captures. A controlled reproduction can explain a code
+path but cannot substitute for production evidence that the reported case reaches it.
 
-Governed production access, when available, is a separate observation source recorded in
-production_evidence. Do not assume it exists, describe staging as the only possible source,
-or treat production observations as a substitute for local SQL Server behavior proof.
+The workflow expects access to the curated production tools. Missing access or data
+uses `txc_production_evidence`; do not replace that evidence with snapshot rows.
 
 ## Finish or pause
 
