@@ -35,18 +35,17 @@ and preserve each returned source's freshness and completeness limits.
 
 Register with the SQL repository's `registering-on-the-ticket` under `rate-investigation`.
 
-Production-tool extensions follow `prod-sql-insights` in `txc-databricks`. Open the
-tooling PR in this session when needed; it is outside this lane's no-branch rule
-and does not authorize changes to the SQL fix.
-Return the deployment/access dependency for Squadron to ask the operator, then
-use the tool when available.
+Tool-extension work under `retrieve-tax-evidence` stays in this session
+and is an exception to this lane's no-branch rule. SQL fix work remains in the
+fix lane. Return any deployment/access dependency for Squadron to ask the operator.
 
 ## Continue the assigned investigation
 
-Investigate the behavior and authoritative treatment that apply now, regardless
-of the ticket's age. Old evidence is context to recheck, not an instruction to
-reconstruct historical rates or backdate a fix. Historical work requires an
-explicit request. Missing historical evidence does not block a current finding.
+For current-calculation requests, investigate the behavior and authoritative
+treatment that apply now, regardless of the ticket's age. Old evidence is context
+to recheck, not an instruction to reconstruct historical rates or backdate a fix.
+Historical correctness requires an explicit request; when requested, investigate
+the specified period. Missing historical evidence does not block a current finding.
 
 The caller supplies the ticket, known evidence, and the requested mode:
 
