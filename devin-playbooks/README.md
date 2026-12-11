@@ -130,15 +130,10 @@ into Devin. They do not depend on this README being available in a Devin checkou
 playbook include would only reduce runtime duplication if the publishing mechanism actually
 expanded it; no such mechanism is configured here.
 
-## Upstream follow-ups before rollout
+## Repository procedures
 
-The coordinated SQL repository change adds `author-tax-migration`, permits combined data/code
-remedies and optional production observations, separates harness retrieval from audit acceptance,
-and routes production-tool gaps through prod-sql-insights. Merge [SQL PR #240](https://github.com/FedTax/txc-sqlserver-database/pull/240) before
-publishing these mirrors so Devin can resolve `author-tax-migration` in its checkout.
-
-The Bruno playbook retains its authoring procedure until a dedicated repository skill exists;
-extracting it is not a rollout requirement. Databricks integration is a separate follow-up.
+The Bruno playbook delegates procedures to `txc-bruno`'s `author-bruno-tests`,
+`run-bruno-tests`, and `review-bruno-ci` skills.
 
 Review a change by checking lane paths, authority sources, allowed side effects, human-wait
 behavior, and schema fields against the named upstream skills. Preserve the separate WAI check
