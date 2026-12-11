@@ -42,7 +42,7 @@
       {
         "id": "A",
         "issue": "Issue A treatment",
-        "scope": "Fictional jurisdiction A, product A.",
+        "scope": "Fictional jurisdiction A, product A; historical rate-calculation correctness explicitly requested.",
         "verdict": "DEFECT_PROVEN",
         "remedy": "Correct the dated treatment for this scope.",
         "authority": [
@@ -66,7 +66,7 @@
       {
         "id": "B",
         "issue": "Issue B treatment",
-        "scope": "Fictional jurisdiction B, product B.",
+        "scope": "Fictional jurisdiction B, product B; historical rate-calculation correctness explicitly requested.",
         "verdict": "DEFECT_PROVEN",
         "remedy": "Correct the dated treatment for this scope.",
         "authority": [
@@ -90,7 +90,7 @@
       {
         "id": "C",
         "issue": "Issue C treatment",
-        "scope": "Fictional jurisdiction C, product C.",
+        "scope": "Fictional jurisdiction C, product C; historical rate-calculation correctness explicitly requested.",
         "verdict": "EVIDENCE_INCOMPLETE",
         "remedy": "",
         "authority": [],

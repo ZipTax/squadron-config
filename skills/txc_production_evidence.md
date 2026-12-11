@@ -17,5 +17,7 @@ Production query mechanics belong to `prod-sql-insights` in `FedTax/txc-databric
 Retain source references and limitations with the accepted result, using `production_evidence`
 when the result contract provides it. Distinguish missing rows,
 incomplete history, and denied access so an evidence gap cannot become a domain conclusion.
-Production observations inform investigation and fixes; they do not prove snapshot fixture
-availability or replace local SQL Server behavior tests.
+Production observations supply the empirical evidence for investigation and fixes.
+The stale, unmaintained SQL snapshot is a controlled A/B environment, not an alternate
+source of production facts. Production evidence grounds its fixtures but does not
+prove their availability there or replace execution of the comparison.

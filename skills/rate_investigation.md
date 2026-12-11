@@ -34,11 +34,12 @@ requirement.
 
 Check that the reported scope is answered, material claims have citations, and inherited
 claims remain attributed until verified. Preserve multipart findings and their unknowns;
-the primary part drives routing. Distinguish dated snapshot proof from current-production
-observations, and carry `production_evidence` without upgrading either kind of claim.
+the primary part drives routing. Use production observations for empirical findings;
+stale SQL snapshot captures establish only controlled test behavior. Carry
+`production_evidence` with its source and limits rather than substituting test data.
 
 For an unsupported disposition, require Devin's report to include the remedy assessment
-required by `investigate-tax-behavior`, with cited rejections and no unresolved feasibility
+required by `assess-legacy-rate-remedy`, with cited rejections and no unresolved feasibility
 claims. If it is missing or contradictory, send the gap back to Devin and withhold terminal
 routing and limitation writeback. Squadron assesses the returned evidence; Devin owns
 identifying, tracing, and testing candidate remedies in the SQL repository.
