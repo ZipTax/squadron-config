@@ -581,7 +581,7 @@ mission "rate_fix" {
       impact_radius report, accepting or rejecting its test recommendation. Recover an older
       report’s missing assessment from the fix owner. Request predictions, captures, and
       technical analysis for the accepted coverage. Delegate the workflow trigger using the
-      repository’s ratevariant-testing dispatch instructions.
+      repository’s run-ratevariant-cases skill.
       Route code corrections to the fix owner and case corrections to the cases owner.
       When a correction changes the assessed impact, have the fix owner update its assessment
       and recommendation. If a migration changes, have the cases owner update its alteration

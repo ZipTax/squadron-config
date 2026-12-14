@@ -24,7 +24,7 @@ finding changes the implementation or reveals a different scope; reuse the maint
 assessment between changes.
 
 Ask a fix or cases session to dispatch the workflow with the chosen criteria using
-[ratevariant-testing](https://github.com/FedTax/txc-sqlserver-database/blob/main/.claude/skills/ratevariant-testing/SKILL.md#choose-and-pass-the-case-scope),
+[run-ratevariant-cases](https://github.com/FedTax/txc-sqlserver-database/blob/main/.claude/skills/run-ratevariant-cases/SKILL.md),
 which owns the state/TIC selection rules and run mechanics. If the session cannot dispatch,
 use its reported tool or permission limitation to arrange execution through an operator
 with workflow access. Squadron owns evidence acceptance.
