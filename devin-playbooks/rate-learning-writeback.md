@@ -59,6 +59,11 @@ guidance only when the reader needs it to act.
   guidance directly; do not append an exception while leaving the contradictory rule intact.
 - Separate observed results from guarantees. A snapshot, failed credential, denied query, or
   successful workaround does not establish a permanent restriction or mandatory procedure.
+- Reject unverified agency/vendor rules and untraced downstream claims. Never write a lesson
+  that generalizes observed column or code value changes into a state-agency or vendor rule
+  without reading and citing that specification, and never assert that a column or code causes
+  downstream calculation, reporting, or filing errors without tracing an actual code consumer
+  for that state and path.
 - Preserve what the evidence does not prove. Matching A/B totals do not verify attribution or
   an absolute rate; an omitted test is still a coverage gap. Do not turn an unobservable result
   into “never test this” or an unresolved defect into expected behavior.

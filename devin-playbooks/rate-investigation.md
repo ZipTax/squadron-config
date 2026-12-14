@@ -97,7 +97,11 @@ existing finding id, or explicitly say why the question is not tied to a finding
 Re-read the reported cases and ensure every address, component, and concern has an
 independent finding with its evidence or precise remaining gap. Preserve production
 observations in `production_evidence` using the attached schema; keep raw results
-with their evidence source.
+with their evidence source. In both the investigation output and any `record_learnings`
+follow-up, do not extrapolate observed column or code value changes into a state-agency
+or vendor rule without citing that specification, and do not claim a column or code
+affects downstream calculation, reporting, or filing without tracing a consumer in code
+for that state and path.
 
 Return `outcome: needs_human` with exact question-and-context pairs in `human_questions`
 only when a person's answer is necessary to reach a supported result. Otherwise return
