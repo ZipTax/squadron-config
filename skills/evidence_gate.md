@@ -15,8 +15,8 @@ Applies to every claim you make, relay, or accept from a delegated session. A cl
 A claim without a basis is a `hedge`. Say so rather than letting it pass unlabeled.
 Generalizing observed column or code value changes into a state-agency or vendor rule without
 reading that specification, or claiming a column affects downstream reporting or filing without
-tracing a code consumer for that state and path, is `inferred` or `hedge` — never `measured`
-or `traced`.
+tracing a code consumer or measuring its isolated effect for that state and path, is `inferred`
+or `hedge` — never `measured` or `traced`.
 
 ## Mapping the repo's labels onto these
 
