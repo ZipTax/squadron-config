@@ -6,7 +6,7 @@
   ],
   "destination_pr_url": "https://example.invalid/pull/102",
   "files_changed": [
-    ".claude/skills/ratevariant-audit/references/case-law.md"
+    "docs/legacy-rate-evidence/case-law.md"
   ],
   "reason": "Added the filing-boundary coverage lesson to the maintained audit reference.",
   "destination_pr_urls": [

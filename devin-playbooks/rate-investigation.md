@@ -23,7 +23,7 @@ result, and assessing a remedy. Use the owning repository's skills for each acti
 
 Read the repositories' instructions and the SQL skill's implementation references,
 including its
-[known limitations](https://github.com/FedTax/txc-sqlserver-database/blob/main/.claude/skills/ratevariant-audit/references/limitations.md).
+[known limitations](https://github.com/FedTax/txc-sqlserver-database/blob/main/docs/legacy-rate-evidence/limitations.md).
 A matching limitation is a candidate explanation; the requested mechanism and
 remedy assessment still need proof.
 

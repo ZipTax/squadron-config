@@ -79,6 +79,6 @@ Summarize the outcome:
 ## Notes
 
 - The `!txc-support` playbook instructs Devin to read the Jira ticket, classify the issue, investigate root cause, implement a fix, create a PR, and post a product-level summary back to Jira. Its Step 1 carries the same routing gate as above and stops before implementing on a tax-calculation ticket.
-- A **tax rule change** (new TIC, rate change, exemption update, PCTA change) is a rate-flow ticket. The `!rate-fix` stage invokes the `tax-rule-change` skill there; nothing here hand-rolls one.
+- A **tax rule change** (new TIC, rate change, exemption update, PCTA change) is a rate-flow ticket. The `!rate-fix` stage uses `implement-legacy-rate-fix`; nothing here hand-rolls one.
 - SQL never goes into a Jira comment. Data-only fixes ship as a migration on a PR; the ticket gets the product-level note only.
 - For incremental updates on a ticket where this skill was already run, Devin reuses the existing branch and PR.
