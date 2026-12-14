@@ -24,7 +24,7 @@ Validate offline using the repository skills, push only lane files, and return t
 
 On Squadron's request, dispatch `ratevariant-run.yml` against the fix PR branch with its
 selected `states` and `tics` inputs, following
-[ratevariant-testing](https://github.com/FedTax/txc-sqlserver-database/blob/main/.claude/skills/ratevariant-testing/SKILL.md#choose-and-pass-the-case-scope).
+[run-ratevariant-cases](https://github.com/FedTax/txc-sqlserver-database/blob/main/.claude/skills/run-ratevariant-cases/SKILL.md).
 Wait for the plan to succeed on the current PR head before dispatching. Follow the run
 to completion and return the automatic result comment, tested SQL and
 RateBench revisions, counts, and captures to Squadron for review. Investigate failures before
