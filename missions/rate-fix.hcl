@@ -42,8 +42,8 @@ mission "rate_fix" {
   #
   # Task commanders assign work to the configured Squadron agent, assess its evidence,
   # and select routes. The agent coordinates Devin sessions using the named playbooks.
-  # Repo mechanics live in txc-sqlserver-database's ratevariant-testing skill
-  # (references/process.md), which the playbooks load.
+  # Repo execution mechanics live in txc-sqlserver-database's run-ratevariant-cases skill
+  # and its workflow reference, which the playbooks load.
   # Repository edits and database queries are Devin's; Squadron agents handle case coordination.
   #
   # Blocking on a human: the blocked_run skill, both ends. A stage that hits a

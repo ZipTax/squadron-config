@@ -100,9 +100,9 @@ Determine which category the support issue falls into. This determines your repo
 | **Wrong tax rate** | Cart tax is incorrect, rate mismatch | `txc-sqlserver-database` | Debugging checklist (see Step 2) |
 | **Wrong reporting/filing data** | Cart was correct but reports show different rates | `txc-sqlserver-database` | Reports DB ETL path |
 | **Missing/wrong TIC behavior** | TIC not taxed correctly, new TIC needed | `txc-sqlserver-database` | StatesTaxMatrix + PCTA tables |
-| **Tax rule change request** | State changed a rate, new exemption, new TIC | `txc-sqlserver-database` | **Delegate to the `tax-rule-change` skill** |
+| **Tax rule change request** | State changed a rate, new exemption, new TIC | `txc-sqlserver-database` | Route to the rate-fix flow below |
 | **API error or app bug** | HTTP errors, timeouts, wrong API response format, UI issues | `txcapp` | Relevant service in `cmd/` |
-| **Import/offline order issue** | Imported orders have wrong rates | `txc-sqlserver-database` | Reports DB functions only (imports skip cart calc) |
+| **Import/offline order issue** | Imported orders have wrong rates | `txc-sqlserver-database` | FedTax import rate functions and Reports ETL (imports skip cart procedures) |
 | **Nexus/exemption issue** | Tax collected in wrong states, exemption not applied | `txcapp` | `biz/` business logic layer |
 
 ### Routing gate — apply before Step 2
@@ -117,8 +117,8 @@ implementing**. Report the classification, what you observed, and hand off to th
 (`!rate_investigation` for the evidence-only diagnosis; the squadron rate missions
 (`rate_triage` -> `rate_fix` -> `rate_finalize`) drive the rest). Post the product-level
 Jira update per Step 6 if nobody else has, and say the ticket has been routed to the
-rate-fix flow. Do not open a proc/data PR, and do not invoke `tax-rule-change` to generate
-scripts — the `!rate-fix` stage owns that.
+rate-fix flow. Do not open a proc/data PR or generate migration scripts here — the
+`!rate-fix` stage owns implementation through `implement-legacy-rate-fix`.
 
 Continue through Steps 2-6 as written for API/app bugs, nexus/exemption behavior in `txcapp`,
 account/connection configuration, and any ticket whose answer is an explanation rather than a
@@ -307,7 +307,7 @@ On an incremental re-run of this playbook against the same ticket, post one shor
 - **One identifier convention** — see the mandatory section at the top: declare the scope once (`USE` header or `PROBE_DB`), then two-part `[dbo].[Object]` throughout, three-part only for a genuine cross-database call. Inconsistency here is the single most common source of data corruption in this workflow.
 - **Start in `txc-sqlserver-database`** for most support issues — for read-only diagnosis, even on tickets the routing gate sends to the rate-fix flow, since the classification and observed behavior are what that flow needs from you. Only move to `txcapp` if the issue is clearly an API/app bug unrelated to underlying tax data, rates, or TICs.
 - **Use the repo wikis** (`read_wiki_contents`) for both repos — they contain detailed architectural documentation that will help you understand code paths quickly.
-- **Tax rule changes go to the rate-fix flow, not to you** — new TICs, rate changes, exemption updates, and PCTA modifications are routed out per the Step 1 gate; the `!rate-fix` stage invokes `tax-rule-change` there. Never hand-roll them here.
+- **Tax rule changes go to the rate-fix flow, not to you** — new TICs, rate changes, exemption updates, and PCTA modifications are routed out per the Step 1 gate; the `!rate-fix` stage uses `implement-legacy-rate-fix`. Never hand-roll them here.
 - **Ask questions** via a non-blocking message only after trying to answer them yourself from the ticket, code, and every configured tool, and say what you tried; keep investigating in parallel.
 - **Logic drift is the #1 non-SSUTA bug source** — always check both the cart SP and Reports function for consistency when touching non-SSUTA states.
 - **Read code and structure from prod schema files** — proc/function bodies, table definitions, and column names come from `output/schema/fedtax-prod/` and `output/schema/reports-prod/`, never by querying.

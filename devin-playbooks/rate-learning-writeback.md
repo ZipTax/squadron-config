@@ -25,11 +25,11 @@ Select the relevant maintained guidance in the supplied repositories using these
 | Lesson | Appropriate guidance |
 | --- | --- |
 | Repository procedure, query trap, or configuration constraint | Relevant maintained repository skill or reference |
-| Case or alteration authoring step | SQL repository's `ratevariant-case-data` or `ratevariant-testing` skill |
+| Case or alteration authoring step | SQL repository's `author-ratevariant-cases` or `ratevariant-case-data` skill |
 | Reusable coordination or evidence acceptance procedure | Corresponding Squadron skill |
 | Task-specific work, acceptance criteria, or routing decision | Owning mission task objective or route |
-| Reusable rate-audit precedent not already covered by maintained guidance | SQL repository's `ratevariant-audit/references/case-law.md` |
-| Proven limitation with an established new-rate-engine deferral | SQL repository's `ratevariant-audit/references/limitations.md` |
+| Reusable rate-audit precedent not already covered by maintained guidance | SQL repository's `docs/legacy-rate-evidence/case-law.md` |
+| Proven limitation with an established new-rate-engine deferral | SQL repository's `docs/legacy-rate-evidence/limitations.md` |
 
 If a lesson belongs outside the supplied repositories, report the mismatch rather than expanding the assignment.
 A ticket's disposition alone does not justify an entry or establish an engine deferral.
