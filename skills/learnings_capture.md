@@ -33,7 +33,10 @@ Do not compose an intermediate “accepted lessons” brief or prescribe entries
 
 Read the returned diffs as guidance for a maintainer unfamiliar with the ticket. Each amendment
 must improve a future action or decision, preserve necessary conditions, and be supported by
-evidence. A shorter account of the ticket is not enough.
+evidence. A shorter account of the ticket is not enough. Reject any amendment that generalizes
+observed column or code changes into a state-agency or vendor rule without a cited specification,
+or asserts a downstream calculation, reporting, or filing consequence for a column without a
+traced code consumer for that state and path.
 
 Check the reported outcome:
 
