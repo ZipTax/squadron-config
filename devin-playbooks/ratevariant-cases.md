@@ -1,71 +1,33 @@
 # Author ratevariant situations
 
+Follow [Author ratevariant cases](https://github.com/FedTax/txc-sqlserver-database/blob/main/.claude/skills/author-ratevariant-cases/SKILL.md) for fixture selection, coverage and validation.
+
 Author cases and migration alterations on the existing fix PR branch in
 `FedTax/txc-sqlserver-database`. Own only `tests/ratevariant-cases/**`. The fix session owns
 schema objects and migrations; Squadron accepts the audit verdict. Separating these jobs
 prevents a case author from changing the fix to fit its probes.
+Do not independently merge a base branch, because that changes the code the other
+lanes are reviewing.
 
-A case describes inputs, not expected outputs. Do not encode an expected rate, tax amount,
-threshold, or result in YAML, names, descriptions, or tags. Literal transaction inputs such
-as item prices are valid. Do not build an assertion framework or harness.
-
-## Load the relevant repository guidance
-
-| Responsibility | Source in `txc-sqlserver-database` |
-| --- | --- |
-| Lane and current-head plan | `ratevariant-testing`, including `references/process.md` step 2 |
-| Merchant eligibility, validity gates, and legitimate fixtures | `ratevariant-case-data` |
-| Query construction and read-only execution | `write-taxcloud-sql-query`, then `query-staging-snapshot` |
-| YAML fields and alteration/fixture SQL | `tests/ratevariant-cases/README.md` |
-| Case/fixture access tracing, reservation scope, and conflict checks | `ratevariant-reservations` |
-| Offline loader validation | `ratevariant-testing` |
+Tool-extension work under the repository's evidence-retrieval procedure stays in
+this session and is an exception to these lane paths. Return its deployment/access
+dependency to Squadron. This does not authorize changing the SQL fix.
 
 Read repository instructions and register with `registering-on-the-ticket` under
 `ratevariant-cases`. Report missing skills or conflicting requirements before affected
 work. In particular, do not copy a predicted outcome from a process example into case
 metadata; describe that prediction separately as an audit finding.
 
-## Build and hand off coverage
-
-1. Read the ticket, supplied mechanism, actual PR diff, existing cases, and plan at the
-   current head. Use the PR's existing branch; do not independently merge a base branch,
-   because that changes the code the other lanes are reviewing.
-2. Build the coverage checklist from plan roots plus every root consuming a table changed
-   by a migration. Empty roots with changed procedures/functions is a plan failure;
-   an empty procedure list on a data-only change is expected.
-3. For a migration, author a matching alteration (apply-only; the harness runs every case
-   in a transaction it rolls back) per the cases README. The alteration represents the
-   change under test; a fixture supplies realistic prerequisites to both arms. Document
-   which effect each supplies when a combined data/procedure fix needs separate probes.
-4. Author at least one case per affected root and relevant guardrails for the changed
-   geography, effective date, merchant eligibility, and TIC. Let the repository's case-data
-   skill choose suitable data. State why each case needs a fixture or can run without one.
-   Report unreachable paths and unconstructable cases with evidence rather than silently
-   dropping coverage or manufacturing eligibility. A guardrail whose input the procedure
-   must reject in both arms sets `expects_failure: true` so the rejection is the capture
-   under comparison instead of an unexplained failed case.
-   Tag each case with every relevant state and every item TIC, including freight and
-   multi-TIC inputs, using the repository's tag conventions. Keep the case description
-   focused on the behavior or situation. For Reports/filing inputs backed by existing
-   records, use tags supported by the data and report missing or incomplete metadata in
-   the handoff. These tags determine which existing cases participate in scoped runs.
-5. Use `ratevariant-reservations` to declare and review access on every authored or changed
-   case and fixture. Include retained broad scopes and their reasons in the handoff.
-6. Validate offline using the repository skills, push only lane files, and return the
+Validate offline using the repository skills, push only lane files, and return the
    attached schema: mode, authored files, per-root coverage, fixture decisions, and coverage
    gaps. Never commit credentials; use the loader's runtime key resolution.
-
-On adoption, retain existing justified cases and complete the missing work. After a fix
-pivot, compare the new plan/diff with existing cases, report valid/obsolete/missing coverage,
-and update the migration's mirroring alteration when needed. Recheck reservations whenever
-procedure or fixture access changes, so the declarations still cover both arms.
 
 On Squadron's request, dispatch `ratevariant-run.yml` against the fix PR branch with its
 selected `states` and `tics` inputs, following
 [ratevariant-testing](https://github.com/FedTax/txc-sqlserver-database/blob/main/.claude/skills/ratevariant-testing/SKILL.md#choose-and-pass-the-case-scope).
 Wait for the plan to succeed on the current PR head before dispatching. Follow the run
 to completion and return the automatic result comment, tested SQL and
-runner revisions, counts, and captures to Squadron for review. Investigate failures before
+RateBench revisions, counts, and captures to Squadron for review. Investigate failures before
 retrying; do not present a subset pass as full-suite coverage. If dispatch is
 unavailable, report the tool or permission limitation so Squadron can arrange the run.
 
