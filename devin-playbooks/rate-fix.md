@@ -47,7 +47,7 @@ by audit.
 
 After pushing, hand off to Squadron. On its request, dispatch `ratevariant-run.yml` against
 the fix PR branch with its selected `states` and `tics` inputs, following
-[ratevariant-testing](https://github.com/FedTax/txc-sqlserver-database/blob/main/.claude/skills/ratevariant-testing/SKILL.md).
+[run-ratevariant-cases](https://github.com/FedTax/txc-sqlserver-database/blob/main/.claude/skills/run-ratevariant-cases/SKILL.md).
 Return the automatic result comment to Squadron for review. If dispatch is unavailable,
 report the tool or permission limitation so Squadron can arrange the run.
 
