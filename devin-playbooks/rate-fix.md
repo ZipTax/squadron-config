@@ -38,10 +38,11 @@ Return the attached schema's PR identifiers, branch, label status, summary,
    unchanged. Apply each finding only to its stated scope and period; do not substitute
    one issue’s date or authority for another’s.
    Verify that each start date follows `assess-legacy-rate-remedy/references/correction-date.md`:
-   today's date is acceptable for lookup-only fixes, but when orders are relevant, the fix
+   today's date is acceptable for lookup-only fixes; when orders are relevant, the fix
    must be backdated to the later of the relevant order month (`YYYY-MM-01`) and the legal
    basis's effective date so voiding and reimporting those orders gets the right rate
-   (fixing recorded orders stays out of scope).
+   (fixing recorded orders stays out of scope), unless an earlier historical period was
+   explicitly requested and supported.
    If a required start date is unresolved — or was defaulted to today despite relevant
    orders — report the affected finding and question before authoring that dated change.
    Report contradictory evidence without rewriting the accepted findings or turning it
