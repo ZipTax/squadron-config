@@ -74,7 +74,7 @@
               },
               "reasoning": {
                 "type": "string",
-                "description": "Selection under assess-legacy-rate-remedy: use the current assessment date unless a different correction period is explicitly requested. State the scope and supporting reasoning, with any unresolved conflict."
+                "description": "Selection under assess-legacy-rate-remedy: use today's assessment date for lookup-only requests; when orders are relevant, backdate to the later of the relevant order month (YYYY-MM-01) and the legal basis's effective date so void-and-reimport recalculates the right rate (fixing recorded orders remains out of scope); or use an explicitly requested historical period. State the scope and supporting reasoning, with any unresolved conflict."
               },
               "evidence": {
                 "type": "array",
